@@ -42,7 +42,7 @@ export default function HomePage() {
             </div>
 
             <h1 className="animate-fade-in-up font-serif text-4xl font-semibold leading-tight text-[#1d4530] sm:text-5xl lg:text-6xl text-balance">
-              Brush with nature, smile with purpose
+              Rooted in Nature, Made for a Better Tomorrow.
             </h1>
 
             <p className="mt-4 animate-fade-in-up text-base leading-relaxed text-gray-600 text-balance sm:text-lg [animation-delay:200ms]">
