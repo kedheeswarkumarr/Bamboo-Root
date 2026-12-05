@@ -7,7 +7,6 @@ import {
   Truck,
   ArrowRight,
   Sparkles,
-  Quote,
 } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 
@@ -139,70 +138,6 @@ export default function HomePage() {
               Join the Movement <ArrowRight className="h-5 w-5" />
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <Reveal direction="up">
-          <div className="mb-6 text-center">
-            <h2 className="font-serif text-3xl font-semibold text-[#1d4530]">
-              What Our Customers Say
-            </h2>
-            <p className="mt-2 text-gray-500">
-              Real stories from happy, eco-conscious smiles
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {[
-            {
-              quote:
-                "Best bamboo toothbrush I've used! The bristles are so soft and it feels great to go plastic-free.",
-              name: 'Priya S.',
-              city: 'Bengaluru',
-            },
-            {
-              quote:
-                'I bought the family pack and everyone loves their own colored brush. Great quality and fast delivery!',
-              name: 'Rahul M.',
-              city: 'Mumbai',
-            },
-            {
-              quote:
-                "Bamboo Root's products are a perfect blend of sustainability and quality. Highly recommend!",
-              name: 'Ananya K.',
-              city: 'Delhi',
-            },
-          ].map((t, i) => (
-            <Reveal key={t.name} direction="up" delay={i * 0.15}>
-              <div className="card group relative p-5">
-                <Quote className="absolute right-4 top-4 h-8 w-8 text-[#2d5f3f]/10 transition-transform duration-300 group-hover:scale-125" />
-
-                <div className="mb-3 flex gap-1">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Sparkles key={j} className="h-4 w-4 text-[#d4a574]" />
-                  ))}
-                </div>
-
-                <p className="text-sm leading-relaxed text-gray-600">
-                  "{t.quote}"
-                </p>
-
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2d5f3f]/10 font-serif text-sm font-semibold text-[#2d5f3f]">
-                    {t.name.charAt(0)}
-                  </div>
-
-                  <div>
-                    <p className="font-medium text-gray-800">{t.name}</p>
-                    <p className="text-xs text-gray-500">{t.city}</p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </section>
 
