@@ -24,7 +24,7 @@ export default function HomePage() {
           <Leaf className="h-6 w-6 text-[#2d5f3f]/15 animate-leaf-sway" style={{ animationDelay: '1.5s' }} />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-16
 
           <div className="max-w-2xl">
             <div className="mb-4 inline-flex animate-fade-in items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-[#2d5f3f] backdrop-blur">
