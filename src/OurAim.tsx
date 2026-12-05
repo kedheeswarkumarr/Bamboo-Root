@@ -1,125 +1,98 @@
+/* =================================
+   BAMBOO ROOT - PREMIUM ANIMATIONS
+================================= */
 
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import "./OurAim.css";
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
 
-export default function OurAim() {
-  useEffect(() => {
-    const items = document.querySelectorAll(".aim-reveal");
+/* Homepage entrance */
+@keyframes bambooEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("aim-visible");
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+.home-entrance {
+  animation: bambooEntrance 0.9s ease-out both;
+}
 
-    items.forEach((item) => observer.observe(item));
+/* Scroll reveal */
+.reveal,
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
 
-    return () => observer.disconnect();
-  }, []);
+.reveal.visible,
+.reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-  return (
-    <main className="our-aim-page">
-      <section className="aim-hero">
-        <span className="aim-label">THE HEART OF BAMBOO ROOT</span>
-        <h1>Small Choices.<br /><em>Greener Tomorrow.</em></h1>
-        <p>
-          We believe that thoughtful everyday choices can create
-          a positive difference for our planet.
-        </p>
-        <a href="#our-mission" className="aim-button">
-          Discover Our Purpose ↓
-        </a>
-      </section>
+/* Product image zoom */
+.product-image,
+.product-card img {
+  transition: transform 0.6s ease;
+}
 
-      <section className="aim-story aim-reveal">
-        <div>
-          <span className="aim-label">OUR STORY</span>
-          <h2>A little change can make a meaningful difference.</h2>
-          <p>
-            Bamboo Root was created with a simple thought:
-            everyday essentials should be useful, thoughtful
-            and more considerate of the environment.
-          </p>
-          <p>
-            We want to encourage people to explore alternatives
-            that support a more mindful way of living.
-          </p>
-        </div>
-        <div className="aim-story-art">
-          <span>🌿</span>
-          <strong>Grow with nature.</strong>
-          <small>Live with purpose.</small>
-        </div>
-      </section>
+.product-card:hover img {
+  transform: scale(1.06);
+}
 
-      <section id="our-mission" className="aim-mission aim-reveal">
-        <span className="aim-label">OUR MISSION</span>
-        <h2>Make everyday choices more thoughtful.</h2>
-        <p>
-          Our mission is to offer carefully selected everyday
-          products while encouraging responsible consumption,
-          environmental awareness and simpler living.
-        </p>
-      </section>
+/* Animated buttons */
+button,
+.btn-primary,
+.btn-secondary,
+.btn-accent {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
 
-      <section className="aim-values">
-        <div className="aim-reveal">
-          <span className="aim-label">WHAT WE BELIEVE IN</span>
-          <h2>Our guiding values</h2>
-        </div>
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-accent:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(36, 64, 47, 0.15);
+}
 
-        <div className="aim-value-grid">
-          <article className="aim-value-card aim-reveal">
-            <span>🌱</span>
-            <h3>Thoughtful Choices</h3>
-            <p>
-              Encouraging everyday decisions that consider
-              people and the environment.
-            </p>
-          </article>
+/* Navigation animation */
+nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
 
-          <article className="aim-value-card aim-reveal">
-            <span>♻️</span>
-            <h3>Less Waste</h3>
-            <p>
-              Supporting mindful consumption and exploring
-              ways to reduce unnecessary waste.
-            </p>
-          </article>
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #b8934a;
+  transition: width 0.3s ease;
+}
 
-          <article className="aim-value-card aim-reveal">
-            <span>🤎</span>
-            <h3>Quality & Care</h3>
-            <p>
-              Choosing useful products with attention to
-              quality, simplicity and everyday needs.
-            </p>
-          </article>
-        </div>
-      </section>
+nav a:hover::after {
+  width: 100%;
+}
 
-      <section className="aim-vision aim-reveal">
-        <span className="aim-label">OUR VISION</span>
-        <h2>A world where better choices become everyday habits.</h2>
-        <p>
-          We envision a future where sustainability is not
-          complicated, but a natural part of daily life.
-        </p>
-      </section>
-
-      <section className="aim-closing aim-reveal">
-        <h2>Let's grow towards a better tomorrow.</h2>
-        <p>Every thoughtful choice is a step in the right direction.</p>
-        <Link to="/shop" className="aim-button">
-          Explore Our Collection →
-        </Link>
-      </section>
-    </main>
-  );
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
