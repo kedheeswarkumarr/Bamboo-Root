@@ -84,7 +84,7 @@ export default function ProductDetailPage() {
             <img
               src={product.image_url || ''}
               alt={product.name}
-              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           </div>
         </Reveal>
