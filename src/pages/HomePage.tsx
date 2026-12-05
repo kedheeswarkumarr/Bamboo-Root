@@ -1,10 +1,11 @@
+
 import { Link } from 'react-router-dom';
 import { Leaf, Recycle, HeartPulse, Truck, ArrowRight, Sparkles, Quote } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 
 export default function HomePage() {
   return (
-    <div>
+    <div className="home-entrance">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#f5f0e6] via-[#faf8f3] to-[#e8f0e8]">
         <div className="absolute inset-0 opacity-30">
@@ -15,43 +16,49 @@ export default function HomePage() {
           />
         </div>
 
-        {/* Floating decorative leaves */}
         <div className="pointer-events-none absolute left-10 top-20 hidden lg:block">
-          <Leaf className="h-8 w-8 text-[#2d5f3f]/20 animate-leaf-sway" style={{ animationDelay: '0s' }} />
+          <Leaf className="h-8 w-8 text-[#2d5f3f]/20 animate-leaf-sway" />
         </div>
+
         <div className="pointer-events-none absolute right-20 bottom-10 hidden lg:block">
           <Leaf className="h-6 w-6 text-[#2d5f3f]/15 animate-leaf-sway" style={{ animationDelay: '1.5s' }} />
         </div>
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-28">
-          <div className="max-w-2xl animate-fade-in-up">
+
+          <div className="max-w-2xl">
             <div className="mb-4 inline-flex animate-fade-in items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-[#2d5f3f] backdrop-blur">
               <Sparkles className="h-4 w-4 animate-pulse" />
               Eco-friendly dental care from India
             </div>
-            <h1 className="font-serif text-4xl font-semibold leading-tight text-[#1d4530] sm:text-5xl lg:text-6xl text-balance">
+
+            <h1 className="animate-fade-in-up font-serif text-4xl font-semibold leading-tight text-[#1d4530] sm:text-5xl lg:text-6xl text-balance">
               Brush with nature, smile with purpose
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-gray-600 text-balance">
+
+            <p className="mt-6 animate-fade-in-up text-lg leading-relaxed text-gray-600 text-balance [animation-delay:200ms]">
               Bamboo Root brings you handcrafted bamboo toothbrushes and natural dental care
               products. Say goodbye to plastic and hello to a sustainable, healthier smile.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+
+            <div className="mt-8 flex flex-wrap gap-4 animate-fade-in-up [animation-delay:400ms]">
               <Link to="/shop" className="btn-primary text-base animate-pulse-ring">
                 Shop Now <ArrowRight className="h-5 w-5" />
               </Link>
+
               <Link to="/about" className="btn-secondary text-base">
                 Our Story
               </Link>
             </div>
           </div>
+
           <div className="flex justify-center lg:justify-end">
             <div className="animate-float relative max-w-[20rem] rounded-full p-3 shadow-2xl ring-1 ring-white/70 sm:max-w-[25rem]">
               <div className="absolute inset-5 rounded-full border border-[#d4a574]/50" />
               <img
                 src="/images/Screenshot_2026-10-09_202235.png"
                 alt="Bamboo Root — rooted in nature, made for everyday"
-                className="relative aspect-square w-full rounded-full object-cover"
+                className="relative aspect-square w-full rounded-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
           </div>
@@ -88,6 +95,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -right-10 bottom-10 opacity-10">
           <Recycle className="h-28 w-28 text-white" />
         </div>
+
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal direction="up">
             <Leaf className="mx-auto h-12 w-12 text-[#a8c9b5] animate-leaf-sway" />
@@ -95,6 +103,7 @@ export default function HomePage() {
               Every brush makes a difference
             </h2>
           </Reveal>
+
           <Reveal direction="up" delay={0.15}>
             <p className="mt-4 text-lg leading-relaxed text-[#a8c9b5] text-balance">
               Over 3.5 billion plastic toothbrushes are sold worldwide each year. Most end up in
@@ -102,11 +111,9 @@ export default function HomePage() {
               one brush at a time.
             </p>
           </Reveal>
+
           <Reveal direction="up" delay={0.3}>
-            <Link
-              to="/shop"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 font-medium text-[#2d5f3f] transition-all hover:bg-[#f5f0e6] hover:shadow-lg hover:gap-3"
-            >
+            <Link to="/shop" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 font-medium text-[#2d5f3f] transition-all hover:bg-[#f5f0e6] hover:shadow-lg hover:gap-3">
               Join the Movement <ArrowRight className="h-5 w-5" />
             </Link>
           </Reveal>
@@ -121,6 +128,7 @@ export default function HomePage() {
             <p className="mt-2 text-gray-500">Real stories from happy, eco-conscious smiles</p>
           </div>
         </Reveal>
+
         <div className="grid gap-6 md:grid-cols-3">
           {[
             { quote: "Best bamboo toothbrush I've used! The bristles are so soft and it feels great to go plastic-free.", name: "Priya S.", city: "Bengaluru" },
@@ -159,16 +167,15 @@ export default function HomePage() {
               Ready to make the switch?
             </h2>
           </Reveal>
+
           <Reveal direction="up" delay={0.15}>
             <p className="mt-4 text-lg text-gray-600 text-balance">
               Explore our full range of bamboo toothbrushes and natural dental care products.
             </p>
           </Reveal>
+
           <Reveal direction="up" delay={0.3}>
-            <Link
-              to="/shop"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#2d5f3f] px-8 py-3 font-medium text-white transition-all hover:bg-[#1d4530] hover:shadow-lg hover:gap-3"
-            >
+            <Link to="/shop" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#2d5f3f] px-8 py-3 font-medium text-white transition-all hover:bg-[#1d4530] hover:shadow-lg hover:gap-3">
               Browse Products <ArrowRight className="h-5 w-5" />
             </Link>
           </Reveal>
