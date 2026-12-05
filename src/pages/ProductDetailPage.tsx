@@ -80,7 +80,7 @@ export default function ProductDetailPage() {
 
       <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
         <Reveal direction="right">
-          <div className="aspect-square overflow-hidden rounded-2xl bg-[#f5f0e6]">
+          <div className="group aspect-square overflow-hidden rounded-2xl bg-[#f5f0e6] shadow-sm transition-shadow duration-500 hover:shadow-xl">
             <img
               src={product.image_url || ''}
               alt={product.name}
