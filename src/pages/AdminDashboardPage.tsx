@@ -107,7 +107,7 @@ function formatDate(value: string) {
 }
 
 function StatusPill({ children, tone = 'gray' }: {
-  children: React.ReactNode;
+  children: ReactNode;
   tone?: 'green' | 'amber' | 'red' | 'blue' | 'gray';
 }) {
   const tones = {
@@ -1437,12 +1437,11 @@ export default function AdminDashboardPage() {
               </div>
             </div>
           )}
-
-        {/* Offers, Website Content and Reviews */}
+{/* Offers, Website Content and Reviews */}
 {(tab === 'offers' || tab === 'content' || tab === 'reviews') && (
   <AdminExtraSections section={tab} />
 )}
-          )}
+       
         </main>
       </div>
 
