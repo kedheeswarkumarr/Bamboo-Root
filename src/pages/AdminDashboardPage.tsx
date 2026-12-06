@@ -24,6 +24,11 @@ import {
   Star,
   BarChart3,
   Bell,
+  UserRound,
+  Mail,
+  Phone,
+  CalendarDays,
+  IndianRupee,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import {
@@ -72,7 +77,6 @@ const navigationItems: {
 ];
 
 const placeholderTabs: Tab[] = [
-  'customers',
   'inventory',
   'offers',
   'content',
@@ -81,6 +85,16 @@ const placeholderTabs: Tab[] = [
   'reports',
   'notifications',
 ];
+
+type Customer = {
+  key: string;
+  name: string;
+  email: string;
+  phone: string;
+  totalOrders: number;
+  totalValue: number;
+  lastOrder: string;
+};
 
 export default function AdminDashboardPage() {
   const { session, loading, signOut } = useAuth();
@@ -94,6 +108,7 @@ export default function AdminDashboardPage() {
   const [showProductForm, setShowProductForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [searchOrder, setSearchOrder] = useState('');
+  const [searchCustomer, setSearchCustomer] = useState('');
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
 
   const [settingsForm, setSettingsForm] = useState({
@@ -222,7 +237,76 @@ export default function AdminDashboardPage() {
       order.email.toLowerCase().includes(searchOrder.toLowerCase()),
   );
 
-  // Only orders with confirmed paid status count as received revenue.
+  // Create a customer directory from existing orders.
+  // Email is the preferred customer identifier, followed by phone.
+  const customerMap = new Map<string, Customer>();
+
+  orders.forEach((order) => {
+    const email = (order.email || '').trim().toLowerCase();
+    const phone = (order.phone || '').trim();
+    const name = (order.customer_name || '').trim();
+
+    const key = email
+      ? `email:${email}`
+      : phone
+        ? `phone:${phone}`
+        : `order:${order.id}`;
+
+    const existing = customerMap.get(key);
+
+    if (existing) {
+      existing.totalOrders += 1;
+      existing.totalValue += Number(order.total_amount) || 0;
+
+      if (
+        new Date(order.created_at).getTime() >
+        new Date(existing.lastOrder).getTime()
+      ) {
+        existing.lastOrder = order.created_at;
+        existing.name = name || existing.name;
+        existing.phone = phone || existing.phone;
+        existing.email = order.email || existing.email;
+      }
+    } else {
+      customerMap.set(key, {
+        key,
+        name: name || 'Customer',
+        email: order.email || '',
+        phone,
+        totalOrders: 1,
+        totalValue: Number(order.total_amount) || 0,
+        lastOrder: order.created_at,
+      });
+    }
+  });
+
+  const customers = Array.from(customerMap.values()).sort(
+    (a, b) =>
+      new Date(b.lastOrder).getTime() -
+      new Date(a.lastOrder).getTime(),
+  );
+
+  const filteredCustomers = customers.filter((customer) =>
+    [
+      customer.name,
+      customer.email,
+      customer.phone,
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(searchCustomer.trim().toLowerCase()),
+  );
+
+  const totalCustomerOrderValue = customers.reduce(
+    (sum, customer) => sum + customer.totalValue,
+    0,
+  );
+
+  const repeatCustomers = customers.filter(
+    (customer) => customer.totalOrders > 1,
+  ).length;
+
+  // Only paid orders count as received revenue.
   const totalRevenue = orders
     .filter((order) => order.payment_status === 'paid')
     .reduce((sum, order) => sum + Number(order.total_amount), 0);
@@ -711,6 +795,174 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
+          {/* Customers */}
+          {tab === 'customers' && (
+            <div className="space-y-6">
+              {/* Customer Statistics */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="card p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-700">
+                    <Users className="h-5 w-5" />
+                  </div>
+                  <p className="mt-3 font-serif text-2xl font-semibold text-gray-800">
+                    {customers.length}
+                  </p>
+                  <p className="text-xs text-gray-500">Total Customers</p>
+                </div>
+
+                <div className="card p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-50 text-purple-700">
+                    <ShoppingBag className="h-5 w-5" />
+                  </div>
+                  <p className="mt-3 font-serif text-2xl font-semibold text-gray-800">
+                    {orders.length}
+                  </p>
+                  <p className="text-xs text-gray-500">Total Orders</p>
+                </div>
+
+                <div className="card p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-green-700">
+                    <IndianRupee className="h-5 w-5" />
+                  </div>
+                  <p className="mt-3 font-serif text-xl font-semibold text-gray-800">
+                    {formatPrice(totalCustomerOrderValue)}
+                  </p>
+                  <p className="text-xs text-gray-500">Total Customer Order Value</p>
+                </div>
+
+                <div className="card p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-amber-700">
+                    <UserRound className="h-5 w-5" />
+                  </div>
+                  <p className="mt-3 font-serif text-2xl font-semibold text-gray-800">
+                    {repeatCustomers}
+                  </p>
+                  <p className="text-xs text-gray-500">Repeat Customers</p>
+                </div>
+              </div>
+
+              {/* Customer Directory */}
+              <div className="card overflow-hidden">
+                <div className="border-b border-gray-100 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="font-serif text-xl font-semibold text-gray-800">
+                        Customer Directory
+                      </h2>
+                      <p className="mt-1 text-sm text-gray-500">
+                        View customers who have placed orders in your store.
+                      </p>
+                    </div>
+
+                    <span className="rounded-full bg-[#f5f0e6] px-3 py-1.5 text-xs font-medium text-[#8b704e]">
+                      {filteredCustomers.length} customers
+                    </span>
+                  </div>
+
+                  <div className="relative mt-5 max-w-md">
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                    <input
+                      type="text"
+                      placeholder="Search by name, email or phone..."
+                      className="input-field py-2 pl-10"
+                      value={searchCustomer}
+                      onChange={(event) =>
+                        setSearchCustomer(event.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-gray-100 bg-[#f5f0e6] text-left text-xs uppercase tracking-wider text-gray-500">
+                        <th className="px-4 py-4 font-medium">Customer</th>
+                        <th className="px-4 py-4 font-medium">Contact Details</th>
+                        <th className="px-4 py-4 font-medium">Orders</th>
+                        <th className="px-4 py-4 font-medium">Order Value</th>
+                        <th className="px-4 py-4 font-medium">Last Order</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {filteredCustomers.map((customer) => (
+                        <tr
+                          key={customer.key}
+                          className="border-b border-gray-50 transition hover:bg-[#fcfaf6] last:border-0"
+                        >
+                          <td className="px-4 py-4">
+                            <div className="flex items-center gap-3">
+                              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#f5f0e6] text-[#8b704e]">
+                                <UserRound className="h-5 w-5" />
+                              </div>
+                              <div>
+                                <p className="font-medium text-gray-800">
+                                  {customer.name}
+                                </p>
+                                <p className="text-xs text-gray-400">
+                                  Store customer
+                                </p>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-4">
+                            <div className="space-y-1">
+                              <p className="flex items-center gap-2 text-gray-600">
+                                <Mail className="h-3.5 w-3.5 text-gray-400" />
+                                {customer.email || 'Not provided'}
+                              </p>
+                              <p className="flex items-center gap-2 text-gray-500">
+                                <Phone className="h-3.5 w-3.5 text-gray-400" />
+                                {customer.phone || 'Not provided'}
+                              </p>
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-4">
+                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                              {customer.totalOrders}
+                            </span>
+                          </td>
+
+                          <td className="px-4 py-4 font-semibold text-[#8b704e]">
+                            {formatPrice(customer.totalValue)}
+                          </td>
+
+                          <td className="px-4 py-4">
+                            <div className="flex items-center gap-2 text-gray-600">
+                              <CalendarDays className="h-4 w-4 text-gray-400" />
+                              {new Date(customer.lastOrder).toLocaleDateString('en-IN')}
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+
+                      {filteredCustomers.length === 0 && (
+                        <tr>
+                          <td colSpan={5} className="px-4 py-12 text-center">
+                            <Users className="mx-auto h-10 w-10 text-gray-300" />
+                            <p className="mt-3 font-medium text-gray-600">
+                              {orders.length === 0
+                                ? 'No customers found yet'
+                                : 'No matching customers found'}
+                            </p>
+                            <p className="mt-1 text-xs text-gray-400">
+                              {orders.length === 0
+                                ? 'Customer information will appear here when orders are placed.'
+                                : 'Try searching with a different name, email or phone number.'}
+                            </p>
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Settings */}
           {tab === 'settings' && (
             <div className="max-w-lg">
@@ -894,7 +1146,7 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
-          {/* Sections awaiting database integration */}
+          {/* Remaining sections */}
           {placeholderTabs.includes(tab) && (
             <div className="card p-8">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#f5f0e6]">
@@ -908,10 +1160,8 @@ export default function AdminDashboardPage() {
               </h2>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-gray-500">
-                This section is being prepared. Its database connection and
-                management features will be added after checking the required
-                data fields. Your existing store data will not be changed by
-                this placeholder.
+                This section will be connected in the next development step.
+                Your existing store data will not be changed.
               </p>
             </div>
           )}
