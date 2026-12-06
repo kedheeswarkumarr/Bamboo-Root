@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import {
   Plus,
   Pencil,
@@ -76,7 +76,7 @@ function Message({
   children,
   type = 'error',
 }: {
-  children: React.ReactNode;
+ children: ReactNode;
   type?: 'error' | 'success';
 }) {
   return (
