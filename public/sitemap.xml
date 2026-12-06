@@ -1,34 +1,13 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://bamboo-root.onrender.com/</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/shop</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/why-bamboo</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/reviews</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/track-order</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/shipping</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/returns</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/faq</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/about</loc>
-  </url>
-  <url>
-    <loc>https://bamboo-root.onrender.com/contact</loc>
-  </url>
+  <url><loc>https://bamboo-root.onrender.com/</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/shop</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/why-bamboo</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/reviews</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/track-order</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/shipping</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/returns</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/faq</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/about</loc></url>
+  <url><loc>https://bamboo-root.onrender.com/contact</loc></url>
 </urlset>
