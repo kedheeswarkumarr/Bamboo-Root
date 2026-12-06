@@ -5,8 +5,6 @@ import {
   Trash2,
   Save,
   X,
-  Tag,
-  FileText,
   Star,
   Eye,
   EyeOff,
