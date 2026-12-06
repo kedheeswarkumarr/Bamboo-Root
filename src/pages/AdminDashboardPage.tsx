@@ -36,6 +36,7 @@ import {
   Eye,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import AdminExtraSections from '@/components/AdminExtraSections';
 import {
   supabase,
   type Product,
@@ -81,9 +82,7 @@ const navigationItems: {
   { value: 'settings', label: 'Settings', icon: Settings },
 ];
 
-// These sections need their own database tables/features before they can
-// safely create, edit, or store information.
-const placeholderTabs: Tab[] = ['offers', 'content', 'reviews'];
+
 
 type Customer = {
   key: string;
@@ -1439,21 +1438,10 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
-          {/* Sections awaiting database support */}
-          {placeholderTabs.includes(tab) && (
-            <div className={`${cardClass} p-8`}>
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#f5f0e6]">
-                {activeNavigation && (
-                  <activeNavigation.icon className="h-7 w-7 text-[#8b704e]" />
-                )}
-              </div>
-              <h2 className="font-serif text-2xl font-semibold text-[#29251f]">
-                {activeNavigation?.label}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-gray-500">
-                This section is not connected yet. It needs its own database structure and management functions before it can safely save changes. Your existing store data will not be changed here.
-              </p>
-            </div>
+        {/* Offers, Website Content and Reviews */}
+{(tab === 'offers' || tab === 'content' || tab === 'reviews') && (
+  <AdminExtraSections section={tab} />
+)}
           )}
         </main>
       </div>
