@@ -37,6 +37,7 @@ type WebsiteContent = {
   body: string;
   image_url: string | null;
   is_active: boolean;
+  updated_at: string;
 };
 
 type Review = {
