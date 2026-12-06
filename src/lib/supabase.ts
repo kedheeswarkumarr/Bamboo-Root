@@ -74,8 +74,8 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   id: 1,
   minimum_order_quantity: 30,
   upi_id: '',
-  free_shipping_threshold: 450,
-  shipping_fee: 50,
+  free_shipping_threshold: 699,
+  shipping_fee: 64,
   updated_at: '',
 };
 
