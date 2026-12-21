@@ -1501,82 +1501,91 @@ function ProductForm({
     return () => URL.revokeObjectURL(url);
   }, [imageFile]);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+ const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSaving(true);
     setError(null);
 
-    const productName = form.name.trim();
-    const slug =
-      form.slug.trim() ||
-      productName
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
+    try {
+      const productName = form.name.trim();
+      const slug =
+        form.slug.trim() ||
+        productName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
 
-    const price = Number.parseFloat(form.price);
-    const stock = Number.parseInt(form.stock, 10);
+      const price = Number.parseFloat(form.price);
+      const stock = Number.parseInt(form.stock, 10);
 
-    if (!productName || !form.category.trim() || !form.description.trim()) {
-      setError('Please complete all required product fields.');
-      setSaving(false);
-      return;
-    }
-
-    if (!Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0) {
-      setError('Please enter a valid price and stock quantity.');
-      setSaving(false);
-      return;
-    }
-
-    let imageUrl = form.image_url.trim() || null;
-
-    if (imageFile) {
-      const fileExtension =
-        imageFile.name.split('.').pop()?.toLowerCase() || 'jpg';
-
-      const filePath = `${crypto.randomUUID()}.${fileExtension}`;
-
-      const uploadResult = await supabase.storage
-        .from('product-images')
-        .upload(filePath, imageFile, {
-          contentType: imageFile.type,
-          upsert: false,
-        });
-
-      if (uploadResult.error) {
-        setError('The product image could not be uploaded. Please try another image.');
-        setSaving(false);
-        return;
+      if (!productName || !form.category.trim() || !form.description.trim()) {
+        throw new Error('Please complete all required product fields.');
       }
 
-      imageUrl = supabase.storage
-        .from('product-images')
-        .getPublicUrl(filePath).data.publicUrl;
-    }
+      if (
+        !Number.isFinite(price) ||
+        price < 0 ||
+        !Number.isInteger(stock) ||
+        stock < 0
+      ) {
+        throw new Error('Please enter a valid price and stock quantity.');
+      }
 
-    const payload = {
-      name: productName,
-      slug,
-      description: form.description.trim(),
-      price,
-      image_url: imageUrl,
-      category: form.category.trim(),
-      stock,
-      is_active: form.is_active,
-    };
+      let imageUrl = form.image_url.trim() || null;
 
-    const result = product
-      ? await supabase.from('products').update(payload).eq('id', product.id)
-      : await supabase.from('products').insert(payload);
+      if (imageFile) {
+        const fileExtension =
+          imageFile.name.split('.').pop()?.toLowerCase() || 'jpg';
 
-    if (result.error) {
-      setError('The product could not be saved. Please check the details and try again.');
+        const filePath = `${crypto.randomUUID()}.${fileExtension}`;
+
+        const uploadResult = await supabase.storage
+          .from('product-images')
+          .upload(filePath, imageFile, {
+            contentType: imageFile.type,
+            upsert: false,
+          });
+
+        if (uploadResult.error) {
+          throw new Error(`Image upload failed: ${uploadResult.error.message}`);
+        }
+
+        imageUrl = supabase.storage
+          .from('product-images')
+          .getPublicUrl(filePath).data.publicUrl;
+      }
+
+      const payload = {
+        name: productName,
+        slug,
+        description: form.description.trim(),
+        price,
+        image_url: imageUrl,
+        category: form.category.trim(),
+        stock,
+        is_active: form.is_active,
+      };
+
+      const result = product
+        ? await supabase.from('products').update(payload).eq('id', product.id)
+        : await supabase.from('products').insert(payload);
+
+      if (result.error) {
+        throw new Error(result.error.message);
+      }
+
+      onSaved();
+    } catch (err) {
+      console.error('Product save error:', err);
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'An unexpected error occurred while saving the product.'
+      );
+    } finally {
       setSaving(false);
-      return;
     }
-
-    onSaved();
   };
 
   return (
