@@ -1,23 +1,23 @@
+```css
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
-  --color-primary: #2d5f3f;
-  --color-primary-light: #4a8b5f;
-  --color-primary-dark: #1d4530;
-  --color-secondary: #d4a574;
-  --color-beige: #f5f0e6;
-  --color-cream: #faf8f3;
+  --color-primary: #263B2D;
+  --color-primary-light: #536B50;
+  --color-primary-dark: #1B2D21;
+  --color-secondary: #D9C99A;
+  --color-beige: #F8F5EC;
+  --color-cream: #FCFAF5;
 }
 
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    @apply bg-[#faf8f3] text-gray-800;
+    @apply bg-[#FCFAF5] text-gray-800;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -38,6 +38,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -45,23 +46,23 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#2d5f3f] px-6 py-3 font-medium text-white transition-all hover:bg-[#1d4530] hover:shadow-lg active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#263B2D] px-6 py-3 font-medium text-white transition-all hover:bg-[#1B2D21] hover:shadow-lg active:scale-95;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#2d5f3f] px-6 py-3 font-medium text-[#2d5f3f] transition-all hover:bg-[#2d5f3f] hover:text-white active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#263B2D] px-6 py-3 font-medium text-[#263B2D] transition-all hover:bg-[#263B2D] hover:text-white active:scale-95;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#d4a574] px-6 py-3 font-medium text-white transition-all hover:bg-[#c49560] hover:shadow-lg active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#D9C99A] px-6 py-3 font-medium text-[#263B2D] transition-all hover:bg-[#C9B783] hover:shadow-lg active:scale-95;
   }
 
   .card {
-    @apply rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-lg;
+    @apply rounded-2xl border border-[#EAE5D9] bg-white shadow-sm transition-all hover:shadow-lg;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-800 outline-none transition-all focus:border-[#2d5f3f] focus:ring-2 focus:ring-[#2d5f3f]/20;
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-800 outline-none transition-all focus:border-[#263B2D] focus:ring-2 focus:ring-[#263B2D]/20;
   }
 
   .label-text {
@@ -191,9 +192,9 @@ button:not(:disabled):active, a:active {
 }
 
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(45, 95, 63, 0.3); }
-  70% { box-shadow: 0 0 0 12px rgba(45, 95, 63, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(45, 95, 63, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(38, 59, 45, 0.3); }
+  70% { box-shadow: 0 0 0 12px rgba(38, 59, 45, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(38, 59, 45, 0); }
 }
 
 .animate-scale-in {
@@ -218,7 +219,7 @@ button:not(:disabled):active, a:active {
 }
 
 .shimmer-bg {
-  background: linear-gradient(90deg, #f5f0e6 25%, #ede8dc 50%, #f5f0e6 75%);
+  background: linear-gradient(90deg, #F8F5EC 25%, #EAE5D9 50%, #F8F5EC 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -240,3 +241,4 @@ button:not(:disabled):active, a:active {
     transition-duration: 0.01ms !important;
   }
 }
+```
