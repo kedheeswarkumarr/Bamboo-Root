@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import {
   LogOut,
@@ -94,9 +94,9 @@ type Customer = {
   lastOrder: string;
 };
 
-const cardClass = 'rounded-2xl border border-[#ebe5da] bg-white shadow-sm';
+const cardClass = 'rounded-2xl border border-[#E6DFCF] bg-white shadow-sm';
 const tableHeadClass =
-  'border-b border-gray-100 bg-[#f5f0e6] text-left text-xs uppercase tracking-wider text-gray-500';
+  'border-b border-gray-100 bg-[#F1EEE3] text-left text-xs uppercase tracking-wider text-gray-500';
 
 function formatDate(value: string) {
   if (!value) return '—';
@@ -276,7 +276,7 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#8b704e] border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#536B50] border-t-transparent" />
       </div>
     );
   }
@@ -527,15 +527,15 @@ export default function AdminDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f5f2eb]">
+    <div className="min-h-screen bg-[#F8F5EC]">
       <div className="mx-auto flex min-h-screen max-w-[1600px]">
         {/* Sidebar */}
-        <aside className="sticky top-0 flex h-screen w-16 flex-shrink-0 flex-col bg-[#202020] text-white md:w-64">
+        <aside className="sticky top-0 flex h-screen w-16 flex-shrink-0 flex-col bg-[#263B2D] text-white md:w-64">
           <div className="border-b border-white/10 px-2 py-6 text-center md:px-6 md:text-left">
             <h1 className="hidden font-serif text-2xl font-semibold md:block">
-              Bamboo Root
+              PRITHVAYANA
             </h1>
-            <h1 className="font-serif text-xl font-semibold md:hidden">BR</h1>
+            <h1 className="font-serif text-xl font-semibold md:hidden">PR</h1>
             <p className="mt-1 hidden text-xs text-gray-400 md:block">
               Store Administration
             </p>
@@ -549,7 +549,7 @@ export default function AdminDashboardPage() {
                 title={item.label}
                 className={`flex w-full items-center justify-center gap-3 rounded-lg px-2 py-3 text-left text-sm transition md:justify-start md:px-4 ${
                   tab === item.value
-                    ? 'bg-[#d4a574] font-semibold text-[#202020]'
+                    ? 'bg-[#D9C99A] font-semibold text-[#263B2D]'
                     : 'text-gray-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -575,11 +575,11 @@ export default function AdminDashboardPage() {
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="font-serif text-3xl font-semibold text-[#29251f]">
+              <h1 className="font-serif text-3xl font-semibold text-[#263B2D]">
                 {activeNavigation?.label || 'Dashboard'}
               </h1>
               <p className="mt-1 text-sm text-gray-500">
-                Manage your Bamboo Root store
+                Manage your PRITHVAYANA store
               </p>
             </div>
             <span className="rounded-full border border-[#e5ddcf] bg-white px-4 py-2 text-xs font-medium text-gray-600">
@@ -635,7 +635,7 @@ export default function AdminDashboardPage() {
                     </h2>
                     <button
                       onClick={() => setTab('inventory')}
-                      className="text-sm font-medium text-[#8b704e] hover:underline"
+                      className="text-sm font-medium text-[#536B50] hover:underline"
                     >
                       View Inventory
                     </button>
@@ -664,7 +664,7 @@ export default function AdminDashboardPage() {
                   </h2>
                   <button
                     onClick={() => setTab('orders')}
-                    className="text-sm font-medium text-[#8b704e] hover:underline"
+                    className="text-sm font-medium text-[#536B50] hover:underline"
                   >
                     View All Orders
                   </button>
@@ -730,7 +730,7 @@ export default function AdminDashboardPage() {
                               {product.image_url ? (
                                 <img src={product.image_url} alt={product.name} className="h-10 w-10 rounded-lg object-cover" />
                               ) : (
-                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f5f0e6]">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F1EEE3]">
                                   <Package className="h-5 w-5 text-gray-400" />
                                 </div>
                               )}
@@ -738,7 +738,7 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td className="px-4 py-3 text-gray-600">{product.category}</td>
-                          <td className="px-4 py-3 font-medium text-[#8b704e]">{formatPrice(product.price)}</td>
+                          <td className="px-4 py-3 font-medium text-[#536B50]">{formatPrice(product.price)}</td>
                           <td className="px-4 py-3">
                             <span className={Number(product.stock) <= 10 ? 'font-medium text-amber-600' : 'text-gray-600'}>
                               {product.stock}
@@ -821,7 +821,7 @@ export default function AdminDashboardPage() {
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-medium text-[#8b704e]">{formatPrice(order.total_amount)}</span>
+                        <span className="font-medium text-[#536B50]">{formatPrice(order.total_amount)}</span>
                         <span className={`rounded-full border px-3 py-1 text-xs font-medium ${ORDER_STATUS_COLORS[order.status]}`}>
                           {ORDER_STATUS_LABELS[order.status]}
                         </span>
@@ -870,8 +870,8 @@ export default function AdminDashboardPage() {
                               onClick={() => handleUpdateOrderStatus(order.id, status)}
                               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                                 order.status === status
-                                  ? 'bg-[#29251f] text-white'
-                                  : 'border border-gray-200 text-gray-600 hover:border-[#8b704e]'
+                                  ? 'bg-[#263B2D] text-white'
+                                  : 'border border-gray-200 text-gray-600 hover:border-[#536B50]'
                               }`}
                             >
                               {ORDER_STATUS_LABELS[status]}
@@ -936,10 +936,10 @@ export default function AdminDashboardPage() {
                     </thead>
                     <tbody>
                       {filteredCustomers.map((customer) => (
-                        <tr key={customer.key} className="border-b border-gray-50 transition hover:bg-[#fcfaf6] last:border-0">
+                        <tr key={customer.key} className="border-b border-gray-50 transition hover:bg-[#F8F5EC] last:border-0">
                           <td className="px-4 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f5f0e6] text-[#8b704e]">
+                              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F1EEE3] text-[#536B50]">
                                 <UserRound className="h-5 w-5" />
                               </div>
                               <div>
@@ -963,7 +963,7 @@ export default function AdminDashboardPage() {
                           <td className="px-4 py-4">
                             <StatusPill tone="blue">{customer.totalOrders}</StatusPill>
                           </td>
-                          <td className="px-4 py-4 font-semibold text-[#8b704e]">
+                          <td className="px-4 py-4 font-semibold text-[#536B50]">
                             {formatPrice(customer.totalValue)}
                           </td>
                           <td className="px-4 py-4">
@@ -1062,7 +1062,7 @@ export default function AdminDashboardPage() {
                                   setEditingProduct(product);
                                   setShowProductForm(true);
                                 }}
-                                className="inline-flex items-center gap-1 text-sm font-medium text-[#8b704e] hover:underline"
+                                className="inline-flex items-center gap-1 text-sm font-medium text-[#536B50] hover:underline"
                               >
                                 <Pencil className="h-4 w-4" />
                                 Update
@@ -1136,7 +1136,7 @@ export default function AdminDashboardPage() {
                           <td className="px-4 py-4 text-gray-600">
                             {PAYMENT_LABELS[order.payment_method] || order.payment_method || '—'}
                           </td>
-                          <td className="px-4 py-4 font-semibold text-[#8b704e]">
+                          <td className="px-4 py-4 font-semibold text-[#536B50]">
                             {formatPrice(order.total_amount)}
                           </td>
                           <td className="px-4 py-4">
@@ -1193,7 +1193,7 @@ export default function AdminDashboardPage() {
                       <span className="text-xs font-medium text-gray-500">{month.month}</span>
                       <div className="h-3 overflow-hidden rounded-full bg-[#f0ece4]">
                         <div
-                          className="h-full rounded-full bg-[#8b704e]"
+                          className="h-full rounded-full bg-[#536B50]"
                           style={{ width: `${(month.revenue / maxMonthlyRevenue) * 100}%` }}
                         />
                       </div>
@@ -1208,11 +1208,11 @@ export default function AdminDashboardPage() {
               <div className={`${cardClass} p-5`}>
                 <h2 className="font-serif text-xl font-semibold text-gray-800">Order Summary</h2>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl bg-[#faf8f4] p-4">
+                  <div className="rounded-xl bg-[#F8F5EC] p-4">
                     <p className="text-sm text-gray-500">Pending orders</p>
                     <p className="mt-1 text-2xl font-semibold text-gray-800">{pendingOrders.length}</p>
                   </div>
-                  <div className="rounded-xl bg-[#faf8f4] p-4">
+                  <div className="rounded-xl bg-[#F8F5EC] p-4">
                     <p className="text-sm text-gray-500">Repeat customers</p>
                     <p className="mt-1 text-2xl font-semibold text-gray-800">{repeatCustomers}</p>
                   </div>
@@ -1263,7 +1263,7 @@ export default function AdminDashboardPage() {
                       {notification.type === 'order' && (
                         <button
                           onClick={() => setTab('orders')}
-                          className="text-xs font-medium text-[#8b704e] hover:underline"
+                          className="text-xs font-medium text-[#536B50] hover:underline"
                         >
                           View orders
                         </button>
@@ -1271,7 +1271,7 @@ export default function AdminDashboardPage() {
                       {notification.type === 'stock' && (
                         <button
                           onClick={() => setTab('inventory')}
-                          className="text-xs font-medium text-[#8b704e] hover:underline"
+                          className="text-xs font-medium text-[#536B50] hover:underline"
                         >
                           View stock
                         </button>
@@ -1350,14 +1350,14 @@ export default function AdminDashboardPage() {
                     <input
                       type="text"
                       className="input-field"
-                      placeholder="e.g. bambooroot@upi"
+                      placeholder="e.g. yourbusiness@upi"
                       value={settingsForm.upi_id}
                       onChange={(event) => setSettingsForm({ ...settingsForm, upi_id: event.target.value })}
                     />
                   </div>
 
                   {settingsForm.upi_id && (
-                    <div className="flex flex-col items-center rounded-xl border border-[#d4a574]/50 bg-[#fffaf2] p-4">
+                    <div className="flex flex-col items-center rounded-xl border border-[#D9C99A]/50 bg-[#F8F5EC] p-4">
                       <p className="mb-2 text-xs font-medium text-gray-600">QR Code Preview</p>
                       <img
                         src="/images/Screenshot_2026-10-09_223616.png"
@@ -1679,7 +1679,7 @@ function ProductForm({
 
           <div>
             <label className="label-text">Product Image</label>
-            <div className="rounded-2xl border border-dashed border-[#b9cdbd] bg-[#fafcf9] p-4">
+            <div className="rounded-2xl border border-dashed border-[#D9C99A] bg-[#F8F5EC] p-4">
               {(previewUrl || form.image_url) && (
                 <img
                   src={previewUrl || form.image_url}
@@ -1688,7 +1688,7 @@ function ProductForm({
                 />
               )}
 
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-[#8b704e] transition hover:border-[#8b704e]">
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-[#536B50] transition hover:border-[#536B50]">
                 <ImageIcon className="h-5 w-5" />
                 {imageFile ? 'Choose a different image' : 'Upload product image'}
                 <input
@@ -1746,7 +1746,7 @@ function ProductForm({
               type="checkbox"
               checked={form.is_active}
               onChange={(event) => setForm({ ...form, is_active: event.target.checked })}
-              className="accent-[#8b704e]"
+              className="accent-[#536B50]"
             />
             <span className="text-sm text-gray-700">Visible on storefront</span>
           </label>
