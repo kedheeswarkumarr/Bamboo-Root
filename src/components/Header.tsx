@@ -1,3 +1,4 @@
+```tsx
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingCart, Leaf, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -11,18 +12,21 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/shop', label: 'Shop' },
-    { to: '/why-bamboo', label: 'Why Bamboo' },
+    { to: '/wholesale', label: 'Wholesale' },
+    { to: '/why-bamboo', label: 'Why Sustainable' },
     { to: '/reviews', label: 'Reviews' },
     { to: '/track-order', label: 'Track Order' },
-    { to: '/about', label: 'About Us' },
+    { to: '/about', label: 'Our Story' },
     { to: '/contact', label: 'Contact' },
   ];
 
@@ -35,33 +39,49 @@ export default function Header() {
     <header
       className={`sticky top-0 z-40 border-b transition-all duration-300 ${
         scrolled
-          ? 'border-[#e8e2d5] bg-[#faf8f3]/95 shadow-md backdrop-blur-md'
-          : 'border-transparent bg-[#faf8f3]/80 backdrop-blur-sm'
+          ? 'border-[#EAE5D9] bg-[#FCFAF5]/95 shadow-md backdrop-blur-md'
+          : 'border-transparent bg-[#FCFAF5]/80 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link to="/" className="group flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2d5f3f] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-            <Leaf className="h-5 w-5 text-white" />
+
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          className="group flex items-center gap-3"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#263B2D] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <Leaf className="h-5 w-5 text-[#D9C99A]" />
           </div>
+
           <div className="flex flex-col leading-none">
-            <span className="font-serif text-xl font-semibold text-[#2d5f3f]">Bamboo Root</span>
-            <span className="text-[10px] tracking-wider text-[#8a9a8e]">ECO-FRIENDLY DENTAL CARE</span>
+            <span className="font-serif text-xl font-semibold tracking-wide text-[#263B2D]">
+              PRITHVAYANA
+            </span>
+
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8B7950]">
+              A Sustainable Lifestyle Movement
+            </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className={`relative text-sm font-medium transition-colors hover:text-[#2d5f3f] ${
-                isActive(link.to) ? 'text-[#2d5f3f]' : 'text-gray-600'
+              className={`relative text-sm font-medium transition-colors hover:text-[#263B2D] ${
+                isActive(link.to)
+                  ? 'text-[#263B2D]'
+                  : 'text-gray-600'
               }`}
             >
               {link.label}
+
               <span
-                className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#2d5f3f] transition-all duration-300 ${
+                className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#D9C99A] transition-all duration-300 ${
                   isActive(link.to) ? 'w-full' : 'w-0'
                 }`}
               />
@@ -69,15 +89,17 @@ export default function Header() {
           ))}
         </nav>
 
+        {/* Cart and Mobile Menu */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => setCartOpen(true)}
-            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white border border-gray-200 transition-all hover:border-[#2d5f3f] hover:shadow-md active:scale-90"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#E1D9C8] bg-white transition-all hover:border-[#263B2D] hover:shadow-md active:scale-90"
             aria-label="Open cart"
           >
-            <ShoppingCart className="h-5 w-5 text-[#2d5f3f]" />
+            <ShoppingCart className="h-5 w-5 text-[#263B2D]" />
+
             {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d4a574] px-1 text-xs font-bold text-white animate-scale-in">
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D9C99A] px-1 text-xs font-bold text-[#263B2D] animate-scale-in">
                 {totalItems}
               </span>
             )}
@@ -85,24 +107,32 @@ export default function Header() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white border border-gray-200 transition-all active:scale-90 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E1D9C8] bg-white transition-all active:scale-90 lg:hidden"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5 text-[#263B2D]" />
+            ) : (
+              <Menu className="h-5 w-5 text-[#263B2D]" />
+            )}
           </button>
         </div>
       </div>
 
+      {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <nav className="border-t border-[#e8e2d5] bg-[#faf8f3] md:hidden animate-fade-in">
+        <nav className="border-t border-[#EAE5D9] bg-[#F8F5EC] animate-fade-in lg:hidden">
           <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
             {navLinks.map((link, i) => (
               <Link
                 key={link.to}
                 to={link.to}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 text-sm font-medium transition-colors hover:text-[#2d5f3f] ${
-                  isActive(link.to) ? 'text-[#2d5f3f]' : 'text-gray-600'
+                className={`block border-b border-[#EAE5D9] py-3 text-sm font-medium transition-colors hover:text-[#263B2D] ${
+                  isActive(link.to)
+                    ? 'text-[#263B2D]'
+                    : 'text-gray-600'
                 }`}
                 style={{
                   animation: `slideUpScale 0.3s cubic-bezier(0.22, 1, 0.36, 1) ${i * 0.05}s both`,
@@ -117,3 +147,4 @@ export default function Header() {
     </header>
   );
 }
+```
