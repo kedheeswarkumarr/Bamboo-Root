@@ -1,5 +1,4 @@
 
-```tsx
 import { useState } from 'react';
 import {
   Leaf,
@@ -170,4 +169,4 @@ export default function FaqPage() {
     </div>
   );
 }
-```
+
