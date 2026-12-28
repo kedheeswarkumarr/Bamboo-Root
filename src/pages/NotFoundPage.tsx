@@ -1,44 +1,63 @@
 
+```tsx
 import { Link } from 'react-router-dom';
-import { Home, ShoppingBag, Leaf } from 'lucide-react';
+import {
+  Home,
+  ShoppingBag,
+  Leaf,
+  ArrowLeft,
+} from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
-    <main className="flex min-h-[80vh] items-center justify-center bg-[#f7f2e7] px-5 py-16">
-      <div className="mx-auto max-w-2xl text-center">
+    <main className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#F8F5EC] px-5 py-16">
+      {/* Background Decoration */}
+      <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full border border-[#D9C99A]/40" />
+      <div className="absolute -bottom-24 -right-20 h-80 w-80 rounded-full border border-[#D9C99A]/40" />
 
-        <div className="mb-6 flex justify-center">
+      <div className="relative mx-auto max-w-2xl text-center">
+        {/* Brand Logo */}
+        <Link to="/" className="mb-8 inline-flex justify-center">
           <img
-            src="/logo.png"
-            alt="Bamboo Root"
+            src="/images/prithvayana-logo.webp"
+            alt="PRITHVAYANA"
             className="h-20 w-auto object-contain"
           />
-        </div>
+        </Link>
 
-        <div className="relative mx-auto mb-6 flex h-56 w-56 items-center justify-center rounded-full bg-[#ebe2cd]">
-          <Leaf className="h-28 w-28 text-[#35593f]" strokeWidth={1} />
-          <span className="absolute -right-2 top-4 text-6xl font-serif text-[#b8934a]">
+        {/* Illustration */}
+        <div className="relative mx-auto mb-8 flex h-56 w-56 items-center justify-center rounded-full border border-[#D9C99A]/50 bg-[#EEE9DE]">
+          <div className="absolute inset-4 rounded-full border border-[#D9C99A]/40" />
+          <Leaf
+            className="relative h-28 w-28 text-[#536B50]"
+            strokeWidth={1}
+          />
+
+          <span className="absolute -right-1 top-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#263B2D] font-serif text-3xl text-[#D9C99A]">
             ?
           </span>
         </div>
 
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#b8934a]">
+        {/* Error Message */}
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#8B7952]">
           Error 404
         </p>
 
-        <h1 className="mb-4 font-serif text-4xl font-bold text-[#24402f] sm:text-5xl">
+        <h1 className="mb-5 font-serif text-4xl font-semibold text-[#263B2D] sm:text-5xl">
           Page Not Found
         </h1>
 
-        <p className="mx-auto mb-8 max-w-md text-base leading-7 text-gray-600">
+        <p className="mx-auto mb-9 max-w-md text-base leading-8 text-gray-600">
           Looks like this page has wandered into the forest.
-          Don't worry, let's help you find your way back to Bamboo Root.
+          Don't worry, let's help you find your way back to
+          PRITHVAYANA.
         </p>
 
+        {/* Navigation Buttons */}
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#24402f] px-7 py-3 font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#35593f] hover:shadow-lg"
+            className="inline-flex items-center gap-2 rounded-full bg-[#263B2D] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#536B50] hover:shadow-lg"
           >
             <Home size={18} />
             Back to Home
@@ -46,17 +65,35 @@ export default function NotFoundPage() {
 
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 rounded-full border border-[#24402f] px-7 py-3 font-medium text-[#24402f] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ebe2cd]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#263B2D] px-7 py-3.5 text-sm font-semibold text-[#263B2D] transition-all duration-300 hover:-translate-y-1 hover:bg-[#EEE9DE]"
           >
             <ShoppingBag size={18} />
-            Shop Now
+            Explore Collection
           </Link>
         </div>
 
-        <p className="mt-12 font-serif text-sm italic text-[#8a9a8e]">
-          Grow naturally. Live thoughtfully.
-        </p>
+        <Link
+          to="/"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#536B50] transition hover:text-[#263B2D]"
+        >
+          <ArrowLeft size={15} />
+          Return to Homepage
+        </Link>
+
+        {/* Brand Message */}
+        <div className="mt-12">
+          <div className="mx-auto mb-4 h-px w-16 bg-[#D9C99A]" />
+
+          <p className="font-serif text-sm italic text-[#536B50]">
+            Our Roots Are in Nature. Our Legacy Is for the Future.
+          </p>
+
+          <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#8B7952]">
+            PRITHVAYANA — A Sustainable Lifestyle Movement
+          </p>
+        </div>
       </div>
     </main>
   );
 }
+```
