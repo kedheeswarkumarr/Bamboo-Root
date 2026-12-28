@@ -1,4 +1,3 @@
-```tsx
 import {
   Leaf,
   Heart,
@@ -250,4 +249,4 @@ export default function AboutPage() {
     </div>
   );
 }
-```
+
