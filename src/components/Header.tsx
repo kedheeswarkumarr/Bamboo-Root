@@ -44,12 +44,30 @@ export default function Header() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
 
-        {/* Brand Logo */}
-        <Link
-          to="/"
-          className="group flex shrink-0 items-center"
-          onClick={() => setMobileMenuOpen(false)}
-          aria-label="PRITHVAYANA Home"
+       {/* Brand Logo */}
+<Link
+  to="/"
+  className="group flex shrink-0 items-center gap-3"
+  onClick={() => setMobileMenuOpen(false)}
+>
+  {/* Logo Image */}
+  <img
+    src="/public/images/prithvayana-logo.webp"
+    alt="PRITHVAYANA Logo"
+    className="h-14 w-14 shrink-0 rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  {/* Brand Name and Tagline */}
+  <div className="flex flex-col leading-tight">
+    <span className="font-serif text-xl font-bold tracking-wide text-[#263B2D] sm:text-2xl">
+      PRITHVAYANA
+    </span>
+
+    <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.13em] text-[#8B7950] sm:text-[10px]">
+      A Sustainable Lifestyle Movement
+    </span>
+  </div>
+</Link>
         >
         <img
   src="/public/images/prithvayana-logo.webp"
