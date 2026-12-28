@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   Search,
@@ -48,7 +49,10 @@ export default function TrackOrderPage() {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
           },
-          body: JSON.stringify({ order_number: orderNumber, email }),
+          body: JSON.stringify({
+            order_number: orderNumber.trim(),
+            email: email.trim(),
+          }),
         }
       );
 
@@ -71,6 +75,14 @@ export default function TrackOrderPage() {
   };
 
   const currentIndex = order ? steps.indexOf(order.status) : -1;
+
+  const statusLabels: Record<string, string> = {
+    pending: 'Order Placed',
+    confirmed: 'Order Confirmed',
+    shipped: 'Shipped',
+    delivered: 'Delivered',
+    cancelled: 'Cancelled',
+  };
 
   return (
     <div className="min-h-screen bg-[#F8F5EC]">
@@ -220,19 +232,87 @@ export default function TrackOrderPage() {
                   </h3>
                 </div>
 
-                <div className="relative mt-10 grid grid-cols-4 gap-2">
-                  {steps.map((step, index) => {
-                    const done = currentIndex >= index;
-                    const Icon =
-                      index === 0
-                        ? Package
-                        : index === 1
-                          ? CheckCircle2
-                          : index === 2
-                            ? Truck
-                            : Home;
+                {order.status === 'cancelled' ? (
+                  <div className="mt-8 rounded-xl bg-red-50 p-5 text-center">
+                    <AlertCircle className="mx-auto h-9 w-9 text-red-500" />
+                    <p className="mt-3 font-semibold text-red-700">
+                      This order has been cancelled.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="relative mt-10 grid grid-cols-4 gap-2">
+                    {steps.map((step, index) => {
+                      const done = currentIndex >= index;
+                      const Icon =
+                        index === 0
+                          ? Package
+                          : index === 1
+                            ? CheckCircle2
+                            : index === 2
+                              ? Truck
+                              : Home;
 
-                    return (
-                      <div key={step} className="relative z-10 text-center">
-                        <div
-                          className={`mx-auto flex
+                      return (
+                        <div key={step} className="relative z-10 text-center">
+                          <div
+                            className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full transition ${
+                              done
+                                ? 'bg-[#263B2D] text-[#D9C99A]'
+                                : 'bg-[#F1EEE3] text-[#9B9B8B]'
+                            }`}
+                          >
+                            <Icon className="h-5 w-5" />
+                          </div>
+
+                          <p
+                            className={`mt-3 text-xs font-semibold sm:text-sm ${
+                              done ? 'text-[#263B2D]' : 'text-gray-400'
+                            }`}
+                          >
+                            {statusLabels[step]}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="mt-9 grid gap-4 rounded-xl bg-[#F8F6EF] p-5 sm:grid-cols-2">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#536B50]" />
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gray-500">
+                        Delivery Location
+                      </p>
+                      <p className="mt-1 text-sm font-medium text-[#263B2D]">
+                        {[order.city, order.state].filter(Boolean).join(', ') ||
+                          'Location not available'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Leaf className="mt-0.5 h-5 w-5 shrink-0 text-[#536B50]" />
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gray-500">
+                        Payment Status
+                      </p>
+                      <p className="mt-1 text-sm font-medium capitalize text-[#263B2D]">
+                        {order.payment_status || 'Not available'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="mt-6 text-center text-xs leading-5 text-gray-500">
+                  Thank you for choosing PRITHVAYANA. We appreciate your support
+                  for a more sustainable lifestyle.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        )}
+      </section>
+    </div>
+  );
+}
