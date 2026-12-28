@@ -1,4 +1,3 @@
-```ts
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -185,4 +184,4 @@ export const INDIAN_STATES = [
   'Dadra and Nagar Haveli and Daman and Diu',
   'Lakshadweep',
 ];
-```
+
