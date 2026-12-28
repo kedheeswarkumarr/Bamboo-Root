@@ -1,5 +1,3 @@
-
-```tsx
 import {
   RotateCcw,
   ShieldCheck,
@@ -157,4 +155,4 @@ export default function ReturnsPage() {
     </div>
   );
 }
-```
+
