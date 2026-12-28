@@ -1,4 +1,3 @@
-```tsx
 import { Link } from 'react-router-dom';
 import { Leaf, Instagram, Facebook, Twitter, Mail } from 'lucide-react';
 import Reveal from '@/components/Reveal';
@@ -108,4 +107,4 @@ export default function Footer() {
     </footer>
   );
 }
-```
+
