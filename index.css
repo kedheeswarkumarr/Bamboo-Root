@@ -1,23 +1,23 @@
+```css
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
-  --color-primary: #2d5f3f;
-  --color-primary-light: #4a8b5f;
-  --color-primary-dark: #1d4530;
-  --color-secondary: #d4a574;
-  --color-beige: #f5f0e6;
-  --color-cream: #faf8f3;
+  --color-primary: #263B2D;
+  --color-primary-light: #536B50;
+  --color-primary-dark: #1B2D21;
+  --color-secondary: #D9C99A;
+  --color-beige: #F8F5EC;
+  --color-cream: #FCFAF5;
 }
 
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    @apply bg-[#faf8f3] text-gray-800;
+    @apply bg-[#FCFAF5] text-gray-800;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -38,6 +38,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -45,23 +46,23 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#2d5f3f] px-6 py-3 font-medium text-white transition-all hover:bg-[#1d4530] hover:shadow-lg active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#263B2D] px-6 py-3 font-medium text-white transition-all hover:bg-[#1B2D21] hover:shadow-lg active:scale-95;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#2d5f3f] px-6 py-3 font-medium text-[#2d5f3f] transition-all hover:bg-[#2d5f3f] hover:text-white active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#263B2D] px-6 py-3 font-medium text-[#263B2D] transition-all hover:bg-[#263B2D] hover:text-white active:scale-95;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#d4a574] px-6 py-3 font-medium text-white transition-all hover:bg-[#c49560] hover:shadow-lg active:scale-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#D9C99A] px-6 py-3 font-medium text-[#263B2D] transition-all hover:bg-[#C8B783] hover:shadow-lg active:scale-95;
   }
 
   .card {
-    @apply rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:shadow-lg;
+    @apply rounded-2xl border border-[#E6DFCF] bg-white shadow-sm transition-all hover:shadow-lg;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-800 outline-none transition-all focus:border-[#2d5f3f] focus:ring-2 focus:ring-[#2d5f3f]/20;
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-800 outline-none transition-all focus:border-[#536B50] focus:ring-2 focus:ring-[#536B50]/20;
   }
 
   .label-text {
@@ -69,21 +70,13 @@
   }
 }
 
-/* Smooth page transitions */
 * {
   scroll-behavior: smooth;
 }
 
-/* Fade-in animation */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pageEnter {
@@ -175,25 +168,15 @@ button:not(:disabled):active, a:active {
   50% { transform: translateY(-6px); }
 }
 
-@keyframes drawLine {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes leafSway {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }
 }
 
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(45, 95, 63, 0.3); }
-  70% { box-shadow: 0 0 0 12px rgba(45, 95, 63, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(45, 95, 63, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(38, 59, 45, 0.3); }
+  70% { box-shadow: 0 0 0 12px rgba(38, 59, 45, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(38, 59, 45, 0); }
 }
 
 .animate-scale-in {
@@ -218,7 +201,7 @@ button:not(:disabled):active, a:active {
 }
 
 .shimmer-bg {
-  background: linear-gradient(90deg, #f5f0e6 25%, #ede8dc 50%, #f5f0e6 75%);
+  background: linear-gradient(90deg, #F8F5EC 25%, #EEE9DE 50%, #F8F5EC 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -231,9 +214,7 @@ button:not(:disabled):active, a:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -241,14 +222,67 @@ button:not(:disabled):active, a:active {
   }
 }
 
-/* Site-wide motion */
-.leaf { position: fixed; top: -30px; width: 14px; height: 14px; border-radius: 0 100% 0 100%; background: #4a8b5f; opacity: .25; pointer-events: none; z-index: 30; animation: leafFall linear infinite; }
-@keyframes leafFall { to { transform: translate(80px, 110vh) rotate(540deg); } }
-.scroll-bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: #d4a574; transform-origin: left; transform: scaleX(0); z-index: 100; }
-@supports (animation-timeline: scroll()) { .scroll-bar { animation: grow linear; animation-timeline: scroll(); } }
-@keyframes grow { to { transform: scaleX(1); } }
-.btn-primary, .btn-accent { background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); background-size: 250% 100%; animation: sheen 3.5s linear infinite; }
-@keyframes sheen { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-.product-bg { background-color: #F7E8B5; }
-.product-bg img { mix-blend-mode: normal; }
-@media (prefers-reduced-motion: reduce) { .leaf, .scroll-bar { display: none; } .btn-primary, .btn-accent { animation: none; } }
+.leaf {
+  position: fixed;
+  top: -30px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 100% 0 100%;
+  background: #536B50;
+  opacity: .25;
+  pointer-events: none;
+  z-index: 30;
+  animation: leafFall linear infinite;
+}
+
+@keyframes leafFall {
+  to { transform: translate(80px, 110vh) rotate(540deg); }
+}
+
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: #D9C99A;
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 100;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-bar {
+    animation: grow linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes grow {
+  to { transform: scaleX(1); }
+}
+
+.btn-primary, .btn-accent {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: sheen 3.5s linear infinite;
+}
+
+@keyframes sheen {
+  from { background-position: 150% 0; }
+  to { background-position: -100% 0; }
+}
+
+.product-bg {
+  background-color: #F7E8B5;
+}
+
+.product-bg img {
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .scroll-bar { display: none; }
+  .btn-primary, .btn-accent { animation: none; }
+}
+```
