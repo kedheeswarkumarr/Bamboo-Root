@@ -1,5 +1,3 @@
-
-```tsx
 import { Link } from 'react-router-dom';
 import {
   Home,
@@ -96,4 +94,4 @@ export default function NotFoundPage() {
     </main>
   );
 }
-```
+
