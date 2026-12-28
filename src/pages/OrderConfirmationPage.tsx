@@ -1,4 +1,3 @@
-```tsx
 import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import {
@@ -446,4 +445,4 @@ export default function OrderConfirmationPage() {
     </div>
   );
 }
-```
+
