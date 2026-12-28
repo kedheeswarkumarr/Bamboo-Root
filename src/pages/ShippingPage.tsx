@@ -1,5 +1,3 @@
-
-```tsx
 import {
   Truck,
   MapPin,
@@ -156,4 +154,4 @@ export default function ShippingPage() {
     </div>
   );
 }
-```
+
