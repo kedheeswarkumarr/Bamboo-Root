@@ -1,4 +1,3 @@
-```tsx
 import { Link } from 'react-router-dom';
 import {
   Leaf,
@@ -271,4 +270,4 @@ export default function WhyBambooPage() {
     </div>
   );
 }
-```
+
