@@ -1,6 +1,18 @@
+```tsx
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Plus, Minus, ShoppingCart, Check, Leaf, AlertCircle } from 'lucide-react';
+import {
+  ArrowLeft,
+  Plus,
+  Minus,
+  ShoppingCart,
+  Check,
+  Leaf,
+  AlertCircle,
+  Package,
+  Truck,
+  ShieldCheck
+} from 'lucide-react';
 import { supabase, type Product, formatPrice } from '@/lib/supabase';
 import { useCart } from '@/context/CartContext';
 import Reveal from '@/components/Reveal';
@@ -9,6 +21,7 @@ export default function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { addItem, minimumQuantity } = useCart();
+
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
@@ -21,7 +34,9 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
+
     setLoading(true);
+
     supabase
       .from('products')
       .select('*')
@@ -36,33 +51,48 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="aspect-square animate-pulse rounded-2xl shimmer-bg" />
-          <div className="space-y-4">
-            <div className="h-8 w-3/4 animate-pulse rounded shimmer-bg" />
-            <div className="h-4 w-1/4 animate-pulse rounded shimmer-bg" />
-            <div className="h-24 w-full animate-pulse rounded shimmer-bg" />
+      <main className="min-h-screen bg-[#F8F5EC] px-4 py-16">
+        <div className="mx-auto max-w-7xl grid gap-10 md:grid-cols-2">
+          <div className="aspect-square animate-pulse rounded-3xl shimmer-bg bg-[#EDE6D5]" />
+          <div className="space-y-5">
+            <div className="h-5 w-1/3 animate-pulse rounded shimmer-bg bg-[#EDE6D5]" />
+            <div className="h-10 w-3/4 animate-pulse rounded shimmer-bg bg-[#EDE6D5]" />
+            <div className="h-8 w-1/4 animate-pulse rounded shimmer-bg bg-[#EDE6D5]" />
+            <div className="h-24 w-full animate-pulse rounded shimmer-bg bg-[#EDE6D5]" />
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (!product) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <h1 className="font-serif text-2xl font-semibold text-gray-800">Product not found</h1>
-        <Link to="/shop" className="mt-4 inline-block btn-primary">
-          Back to Shop
+      <main className="min-h-screen bg-[#F8F5EC] px-6 py-24 text-center">
+        <Package className="mx-auto mb-5 h-12 w-12 text-[#9A8050]" />
+
+        <h1 className="font-serif text-3xl text-[#263B2D]">
+          Product Not Found
+        </h1>
+
+        <p className="mt-3 text-[#68736A]">
+          This product may no longer be available.
+        </p>
+
+        <Link
+          to="/shop"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#263B2D] px-7 py-3 font-medium text-white hover:bg-[#3B5941] transition"
+        >
+          <ArrowLeft size={18} />
+          Back to Collection
         </Link>
-      </div>
+      </main>
     );
   }
 
   const handleAddToCart = () => {
     const error = addItem(product, quantity);
     setMessage(error);
+
     if (!error) {
       setAdded(true);
       setTimeout(() => setAdded(false), 2000);
@@ -70,106 +100,92 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <button
-        onClick={() => navigate(-1)}
-        className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-gray-500 transition-colors hover:text-[#2d5f3f]"
-      >
-        <ArrowLeft className="h-4 w-4" /> Back
-      </button>
+    <main className="min-h-screen bg-[#F8F5EC] text-[#263B2D]">
 
-      <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
-        <Reveal direction="right">
-          <div className="group aspect-square overflow-hidden rounded-2xl bg-[#f5f0e6] shadow-sm transition-shadow duration-500 hover:shadow-xl">
-            <img
-              src={product.image_url || ''}
-              alt={product.name}
-             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            />
-          </div>
-        </Reveal>
+      {/* BREADCRUMB */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <button
+          onClick={() => navigate(-1)}
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#788278] hover:text-[#263B2D] transition"
+        >
+          <ArrowLeft size={17} />
+          Back
+        </button>
+      </div>
 
-        <Reveal direction="left" delay={0.15}>
-          <div className="flex flex-col">
-            <span className="text-xs font-medium uppercase tracking-wider text-[#8a9a8e]">
-              {product.category}
-            </span>
-            <h1 className="mt-2 font-serif text-3xl font-semibold text-[#1d4530] sm:text-4xl">
-              {product.name}
-            </h1>
-            <p className="mt-4 font-serif text-3xl font-semibold text-[#2d5f3f]">
-              {formatPrice(product.price)}
-            </p>
-            <p className="mt-6 leading-relaxed text-gray-600">{product.description}</p>
+      {/* PRODUCT DETAILS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
 
-            <div className="mt-6 flex items-center gap-2">
-              <Leaf className="h-5 w-5 text-[#2d5f3f] animate-leaf-sway" />
-              <span className="text-sm text-gray-600">100% biodegradable bamboo handle</span>
+          {/* PRODUCT IMAGE */}
+          <Reveal direction="right">
+            <div className="relative overflow-hidden rounded-3xl bg-[#EDE6D5]">
+              <div className="aspect-square">
+                <img
+                  src={product.image_url || ''}
+                  alt={product.name}
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+
+              <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-[#F8F5EC]/95 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#536B50]">
+                <Leaf size={14} />
+                PRITHVAYANA
+              </div>
             </div>
+          </Reveal>
 
-            {product.stock > 0 ? (
-              <span className="mt-3 inline-flex w-fit items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-700">
-                <Check className="h-4 w-4" /> In stock ({product.stock} available)
-              </span>
-            ) : (
-              <span className="mt-3 inline-flex w-fit rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-500">
-                Out of stock
-              </span>
-            )}
+          {/* PRODUCT INFORMATION */}
+          <Reveal direction="left" delay={0.15}>
+            <div className="flex flex-col">
 
-            {product.stock >= minimumQuantity && (
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-1 rounded-full border border-gray-200 bg-white">
-                  <button
-                    onClick={() => setQuantity(Math.max(minimumQuantity, quantity - 1))}
-                    className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-gray-50 active:scale-90"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <span className="w-10 text-center text-lg font-medium">{quantity}</span>
-                  <button
-                    onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
-                    className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-gray-50 active:scale-90"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9A8050]">
+                {product.category}
+              </p>
+
+              <h1 className="mt-4 font-serif text-3xl leading-tight text-[#263B2D] sm:text-4xl md:text-5xl">
+                {product.name}
+              </h1>
+
+              <div className="mt-6 flex items-center gap-3">
+                <span className="font-serif text-3xl font-semibold text-[#536B50]">
+                  {formatPrice(product.price)}
+                </span>
+              </div>
+
+              <div className="my-7 h-px bg-[#E4DECF]" />
+
+              <h2 className="font-serif text-xl text-[#263B2D] mb-3">
+                Product Description
+              </h2>
+
+              <p className="leading-8 text-[#68736A]">
+                {product.description}
+              </p>
+
+              {/* BRAND MESSAGE */}
+              <div className="mt-7 flex items-start gap-4 rounded-2xl bg-[#EDE6D5] p-5">
+                <div className="rounded-full bg-[#D9C99A] p-3">
+                  <Leaf className="h-5 w-5 text-[#263B2D]" />
                 </div>
 
-                <button
-                  onClick={handleAddToCart}
-                  className="btn-primary flex-1"
-                >
-                  {added ? (
-                    <><Check className="h-5 w-5" /> Added to Cart!</>
-                  ) : (
-                    <><ShoppingCart className="h-5 w-5" /> Add to Cart</>
-                  )}
-                </button>
+                <div>
+                  <h3 className="font-semibold text-[#263B2D]">
+                    A Thoughtful Choice
+                  </h3>
+
+                  <p className="mt-1 text-sm leading-6 text-[#68736A]">
+                    Discover the PRITHVAYANA approach to conscious,
+                    nature-inspired everyday living.
+                  </p>
+                </div>
               </div>
-            )}
 
-            {product.stock > 0 && product.stock < minimumQuantity && (
-              <p className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" /> This product does not have enough stock to meet the {minimumQuantity}-piece minimum.
-              </p>
-            )}
-            {message && (
-              <p className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" /> {message}
-              </p>
-            )}
-
-            <div className="mt-8 rounded-xl bg-[#f5f0e6] p-4">
-              <h3 className="font-serif text-sm font-semibold text-[#2d5f3f]">Delivery & Returns</h3>
-              <ul className="mt-2 space-y-1 text-sm text-gray-600">
-                <li>Free shipping on eligible orders of ₹450 or more</li>
-                                <li>UPI and online payment options</li>
-                <li>Easy returns within 7 days</li>
-              </ul>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </div>
-  );
-}
+              {/* STOCK STATUS */}
+              {product.stock > 0 ? (
+                <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#E5EFE3] px-4 py-2 text-sm font-medium text-[#416B47]">
+                  <Check size={16} />
+                  In Stock ({product.stock} available)
+                </span>
+              ) : (
+                <span className="mt-6 inline-flex w-fit rounded-full bg-[#F0E9E9] px-4 py-2 text-sm font-medium text-[#995858]
