@@ -1,3 +1,4 @@
+```tsx
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -44,60 +45,51 @@ export default function Header() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
 
-       {/* Brand Logo */}
-<Link
-  to="/"
-  className="group flex shrink-0 items-center gap-3"
-  onClick={() => setMobileMenuOpen(false)}
->
-  {/* Logo Image */}
-  <img
-    src="/public/images/prithvayana-logo.webp"
-    alt="PRITHVAYANA Logo"
-    className="h-14 w-14 shrink-0 rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
-  />
-
-  {/* Brand Name and Tagline */}
-  <div className="flex flex-col leading-tight">
-    <span className="font-serif text-xl font-bold tracking-wide text-[#263B2D] sm:text-2xl">
-      PRITHVAYANA
-    </span>
-
-    <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.13em] text-[#8B7950] sm:text-[10px]">
-      A Sustainable Lifestyle Movement
-    </span>
-  </div>
-</Link>
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          className="group flex shrink-0 items-center gap-3"
+          onClick={() => setMobileMenuOpen(false)}
         >
-        <img
-  src="/public/images/prithvayana-logo.webp"
-  alt="PRITHVAYANA - A Sustainable Lifestyle Movement"
-  className="h-auto w-[165px] max-h-14 object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:w-[210px] lg:w-[230px]"
-/>
-</Link>
+          <img
+            src="/public/images/prithvayana-logo.webp"
+            alt="PRITHVAYANA Logo"
+            className="h-14 w-14 shrink-0 rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
+          />
 
-{/* Desktop Navigation */}
-<nav className="hidden items-center gap-6 lg:flex">
-  {navLinks.map((link) => (
-    <Link
-      key={link.to}
-      to={link.to}
-      className={`relative text-sm font-medium transition-colors hover:text-[#263B2D] ${
-        isActive(link.to)
-          ? 'text-[#263B2D]'
-          : 'text-gray-600'
-      }`}
-    >
-      {link.label}
+          <div className="flex flex-col leading-tight">
+            <span className="font-serif text-xl font-bold tracking-wide text-[#263B2D] sm:text-2xl">
+              PRITHVAYANA
+            </span>
 
-      <span
-        className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#D9C99A] transition-all duration-300 ${
-          isActive(link.to) ? 'w-full' : 'w-0'
-        }`}
-      />
-    </Link>
-  ))}
-</nav>
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.13em] text-[#8B7950] sm:text-[10px]">
+              A Sustainable Lifestyle Movement
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-6 lg:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`relative text-sm font-medium transition-colors hover:text-[#263B2D] ${
+                isActive(link.to)
+                  ? 'text-[#263B2D]'
+                  : 'text-gray-600'
+              }`}
+            >
+              {link.label}
+
+              <span
+                className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#D9C99A] transition-all duration-300 ${
+                  isActive(link.to) ? 'w-full' : 'w-0'
+                }`}
+              />
+            </Link>
+          ))}
+        </nav>
 
         {/* Cart and Mobile Menu */}
         <div className="flex items-center gap-3">
@@ -157,4 +149,4 @@ export default function Header() {
     </header>
   );
 }
-
+```
