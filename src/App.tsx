@@ -1,4 +1,3 @@
-```tsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import { CartProvider } from '@/context/CartContext';
@@ -75,4 +74,3 @@ function App() {
 }
 
 export default App;
-```
