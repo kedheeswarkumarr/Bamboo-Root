@@ -1,5 +1,6 @@
+
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingCart, Leaf, Menu, X } from 'lucide-react';
+import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useCart } from '@/context/CartContext';
 
@@ -50,8 +51,12 @@ export default function Header() {
           className="group flex items-center gap-3"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#263B2D] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-            <Leaf className="h-5 w-5 text-[#D9C99A]" />
+          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white transition-transform duration-300 group-hover:scale-110">
+            <img
+              src="/images/prithvayana-logo.webp"
+              alt="PRITHVAYANA Logo"
+              className="h-full w-full object-contain"
+            />
           </div>
 
           <div className="flex flex-col leading-none">
@@ -146,4 +151,3 @@ export default function Header() {
     </header>
   );
 }
-
