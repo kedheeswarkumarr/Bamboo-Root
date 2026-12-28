@@ -1,4 +1,4 @@
-
+```tsx
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -45,30 +45,19 @@ export default function Header() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
 
-       {/* Brand Logo */}
-<Link
-  to="/"
-  className="group flex items-center gap-3"
-  onClick={() => setMobileMenuOpen(false)}
->
-  <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white transition-transform duration-300 group-hover:scale-110">
-    <img
-      src="/images/prithvayana-logo.webp"
-      alt="PRITHVAYANA Logo"
-      className="h-full w-full object-contain"
-    />
-  </div>
-
-  <div className="flex flex-col leading-none">
-    <span className="font-serif text-xl font-semibold tracking-wide text-[#263B2D]">
-      PRITHVAYANA
-    </span>
-
-    <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8B7950]">
-      A Sustainable Lifestyle Movement
-    </span>
-  </div>
-</Link>
+        {/* Brand Logo */}
+        <Link
+          to="/"
+          className="group flex shrink-0 items-center"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-label="PRITHVAYANA Home"
+        >
+          <img
+            src="/images/prithvayana-logo.webp"
+            alt="PRITHVAYANA - A Sustainable Lifestyle Movement"
+            className="h-auto w-[165px] max-h-14 object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:w-[210px] lg:w-[230px]"
+          />
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-6 lg:flex">
@@ -151,3 +140,4 @@ export default function Header() {
     </header>
   );
 }
+```
