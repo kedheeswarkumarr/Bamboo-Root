@@ -1,6 +1,16 @@
-
+```tsx
 import { useState } from 'react';
-import { MessageCircle, Package, Truck, Leaf, CheckCircle } from 'lucide-react';
+import type { ChangeEvent } from 'react';
+import {
+  MessageCircle,
+  Package,
+  Truck,
+  Leaf,
+  ArrowRight,
+  Store,
+  Handshake,
+  CheckCircle
+} from 'lucide-react';
 
 export default function WholesalePage() {
   const [form, setForm] = useState({
@@ -15,7 +25,9 @@ export default function WholesalePage() {
 
   const [error, setError] = useState('');
 
-  const update = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const update = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     setError('');
   };
@@ -37,7 +49,7 @@ export default function WholesalePage() {
       return;
     }
 
-    const message = `Hello Bamboo Root! I am interested in wholesale products.
+    const message = `Hello PRITHVAYANA! I am interested in wholesale products.
 
 Name: ${form.name}
 Business: ${form.business}
@@ -55,148 +67,364 @@ Message: ${form.message}`;
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF8F1] text-[#263B2D]">
-      <section className="bg-[#263B2D] text-white px-6 py-20 text-center">
-        <p className="text-sm uppercase tracking-[0.3em] text-[#D9C99A] mb-4">
-          Bamboo Root Wholesale
-        </p>
-        <h1 className="text-4xl md:text-6xl font-serif mb-5">
-          Grow Your Business With Us
-        </h1>
-        <p className="max-w-2xl mx-auto text-white/75 leading-7">
-          Partner with Bamboo Root and bring sustainable bamboo products
-          to your customers with our wholesale supply options.
-        </p>
-      </section>
+    <main className="min-h-screen bg-[#F8F5EC] text-[#263B2D]">
 
-      <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
-        <div>
-          <h2 className="text-3xl font-serif mb-5">
-            Wholesale Partnerships
-          </h2>
-          <p className="text-gray-600 leading-7 mb-8">
-            Whether you run a retail store, supermarket, distribution
-            business or online shop, Bamboo Root welcomes bulk enquiries.
-            Contact us to discuss your requirements and pricing.
-          </p>
-
-          <div className="space-y-6">
-            <div className="flex gap-4">
-              <Package className="w-7 h-7 text-green-700 shrink-0" />
-              <div>
-                <h3 className="font-semibold">Bulk Orders</h3>
-                <p className="text-gray-600 text-sm">
-                  Enquire about quantities that suit your business.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <Truck className="w-7 h-7 text-green-700 shrink-0" />
-              <div>
-                <h3 className="font-semibold">Wholesale Enquiries</h3>
-                <p className="text-gray-600 text-sm">
-                  Discuss delivery availability and order requirements.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <Leaf className="w-7 h-7 text-green-700 shrink-0" />
-              <div>
-                <h3 className="font-semibold">Sustainable Products</h3>
-                <p className="text-gray-600 text-sm">
-                  Explore our bamboo-based product range.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 rounded-xl bg-[#F0E9D7] p-6">
-            <h3 className="font-semibold mb-2">Interested in bulk buying?</h3>
-            <p className="text-sm text-gray-600">
-              Submit the enquiry form and our team can discuss your
-              wholesale requirements.
-            </p>
-          </div>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-[#263B2D] px-6 py-24 md:py-32 text-center">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute -top-20 -right-20 w-80 h-80 border border-[#D9C99A] rounded-full" />
+          <div className="absolute -bottom-32 -left-20 w-96 h-96 border border-[#D9C99A] rounded-full" />
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8">
-          <h2 className="text-2xl font-serif mb-2">
-            Wholesale Enquiry
-          </h2>
-          <p className="text-gray-500 text-sm mb-6">
-            Fill in your details to contact our team.
+        <div className="relative max-w-4xl mx-auto">
+          <p className="text-xs md:text-sm uppercase tracking-[0.35em] text-[#D9C99A] mb-6">
+            PRITHVAYANA · BUSINESS PARTNERSHIPS
           </p>
 
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-1">Your Name *</label>
-              <input name="name" value={form.name} onChange={update}
-                placeholder="Enter your name"
-                className="w-full border rounded-lg p-3 outline-none focus:border-green-700" />
-            </div>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif leading-tight text-white mb-7">
+            Grow Together.
+            <br />
+            <span className="text-[#D9C99A]">Make a Difference.</span>
+          </h1>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">Business Name *</label>
-              <input name="business" value={form.business} onChange={update}
-                placeholder="Enter business name"
-                className="w-full border rounded-lg p-3 outline-none focus:border-green-700" />
-            </div>
+          <p className="max-w-2xl mx-auto text-white/75 text-base md:text-lg leading-8 mb-10">
+            Bring thoughtful, nature-inspired products to your customers.
+            Partner with PRITHVAYANA and explore wholesale opportunities
+            for your business.
+          </p>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">Phone Number *</label>
-              <input name="phone" value={form.phone} onChange={update}
-                placeholder="Enter phone number"
-                className="w-full border rounded-lg p-3 outline-none focus:border-green-700" />
-            </div>
+          <a
+            href="#wholesale-enquiry"
+            className="inline-flex items-center gap-3 bg-[#D9C99A] hover:bg-[#E8DDBD] text-[#263B2D] px-8 py-4 rounded-full font-semibold transition"
+          >
+            Become a Partner
+            <ArrowRight size={18} />
+          </a>
+        </div>
+      </section>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">City *</label>
-              <input name="city" value={form.city} onChange={update}
-                placeholder="Enter your city"
-                className="w-full border rounded-lg p-3 outline-none focus:border-green-700" />
-            </div>
+      {/* INTRODUCTION */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-2 gap-14 items-center">
 
-            <div>
-              <label className="block text-sm font-medium mb-1">Product Type</label>
-              <select name="type" value={form.type} onChange={update}
-                className="w-full border rounded-lg p-3 bg-white">
-                <option>Adult</option>
-                <option>Kids</option>
-                <option>Both</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-1">Approximate Quantity *</label>
-              <input name="quantity" value={form.quantity} onChange={update}
-                placeholder="e.g. 100 pieces"
-                className="w-full border rounded-lg p-3 outline-none focus:border-green-700" />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-1">Additional Message</label>
-              <textarea name="message" value={form.message} onChange={update}
-                placeholder="Tell us about your requirements"
-                rows={3}
-                className="w-full border rounded-lg p-3 outline-none focus:border-green-700 resize-none" />
-            </div>
-
-            {error && <p className="text-red-600 text-sm">{error}</p>}
-
-            <button onClick={sendWhatsApp}
-              className="w-full bg-[#287A45] hover:bg-[#205F36] text-white font-semibold py-4 rounded-lg flex items-center justify-center gap-2">
-              <MessageCircle size={20} />
-              Send Wholesale Enquiry
-            </button>
-
-            <p className="text-xs text-gray-400 text-center">
-              Your enquiry will open in WhatsApp for you to send.
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#9A8050] font-semibold mb-4">
+              PARTNER WITH US
             </p>
+
+            <h2 className="text-3xl md:text-4xl font-serif leading-tight mb-6">
+              A Partnership Rooted in Purpose
+            </h2>
+
+            <p className="text-[#68736A] leading-8 mb-5">
+              At PRITHVAYANA, we believe that meaningful change begins
+              with everyday choices. We welcome retailers, distributors,
+              resellers and businesses interested in exploring our
+              product range.
+            </p>
+
+            <p className="text-[#68736A] leading-8">
+              Whether you are starting a retail business or expanding
+              your existing collection, connect with us to discuss
+              your wholesale requirements.
+            </p>
+
+            <div className="mt-8 flex items-center gap-3 text-[#536B50]">
+              <CheckCircle size={20} />
+              <span className="text-sm font-medium">
+                Enquire about products, quantities and pricing.
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-[#EDE6D5] rounded-3xl p-8 md:p-12">
+            <div className="grid grid-cols-2 gap-8">
+
+              <div>
+                <Package className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Bulk Orders</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Discuss order quantities that match your business needs.
+                </p>
+              </div>
+
+              <div>
+                <Truck className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Order Support</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Connect with us about order and delivery requirements.
+                </p>
+              </div>
+
+              <div>
+                <Leaf className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Our Products</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Explore our bamboo-based product collection.
+                </p>
+              </div>
+
+              <div>
+                <Handshake className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Partnerships</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Build a business relationship with our team.
+                </p>
+              </div>
+
+            </div>
           </div>
         </div>
       </section>
+
+      {/* WHO CAN PARTNER */}
+      <section className="bg-[#263B2D] text-white px-6 py-20">
+        <div className="max-w-6xl mx-auto text-center">
+
+          <p className="text-xs uppercase tracking-[0.3em] text-[#D9C99A] mb-4">
+            BUSINESS OPPORTUNITIES
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-serif mb-5">
+            Let's Grow Together
+          </h2>
+
+          <p className="max-w-2xl mx-auto text-white/65 leading-7 mb-12">
+            We welcome enquiries from businesses interested in
+            bringing our products to more customers.
+          </p>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+
+            {[
+              { icon: Store, title: 'Retail Stores', desc: 'For shops and local retailers.' },
+              { icon: Package, title: 'Distributors', desc: 'For bulk supply enquiries.' },
+              { icon: Handshake, title: 'Resellers', desc: 'For independent business partners.' },
+              { icon: Leaf, title: 'Online Sellers', desc: 'For online retail businesses.' }
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="border border-white/15 rounded-2xl p-7 hover:bg-white/5 transition"
+              >
+                <item.icon className="w-9 h-9 text-[#D9C99A] mx-auto mb-5" />
+                <h3 className="font-serif text-xl mb-2">{item.title}</h3>
+                <p className="text-sm text-white/60 leading-6">{item.desc}</p>
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* ENQUIRY FORM */}
+      <section id="wholesale-enquiry" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-2 gap-14 items-start">
+
+          <div className="md:sticky md:top-24">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#9A8050] font-semibold mb-4">
+              LET'S CONNECT
+            </p>
+
+            <h2 className="text-3xl md:text-5xl font-serif leading-tight mb-6">
+              Start Your Wholesale Journey
+            </h2>
+
+            <p className="text-[#68736A] leading-8 mb-9">
+              Tell us a little about your business and what you are
+              looking for. Submit the form to open WhatsApp with your
+              enquiry details.
+            </p>
+
+            <div className="space-y-6">
+
+              <div className="flex gap-4 items-start">
+                <div className="bg-[#EDE6D5] p-3 rounded-xl">
+                  <MessageCircle className="text-[#536B50]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">Direct Communication</h3>
+                  <p className="text-sm text-[#68736A] leading-6">
+                    Discuss your requirements with our team through WhatsApp.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 items-start">
+                <div className="bg-[#EDE6D5] p-3 rounded-xl">
+                  <Package className="text-[#536B50]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">Your Business Needs</h3>
+                  <p className="text-sm text-[#68736A] leading-6">
+                    Share your product preferences and approximate quantities.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl shadow-sm border border-[#EAE5D9] p-6 md:p-9">
+
+            <div className="mb-8">
+              <h3 className="text-2xl font-serif mb-2">
+                Wholesale Enquiry Form
+              </h3>
+              <p className="text-sm text-[#8A928A]">
+                Fields marked with * are required.
+              </p>
+            </div>
+
+            <div className="space-y-5">
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Your Name *
+                </label>
+                <input
+                  name="name"
+                  value={form.name}
+                  onChange={update}
+                  placeholder="Enter your full name"
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 outline-none focus:border-[#536B50] transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Business Name *
+                </label>
+                <input
+                  name="business"
+                  value={form.business}
+                  onChange={update}
+                  placeholder="Enter your business name"
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 outline-none focus:border-[#536B50] transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Phone Number *
+                </label>
+                <input
+                  name="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={update}
+                  placeholder="Enter your phone number"
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 outline-none focus:border-[#536B50] transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  City *
+                </label>
+                <input
+                  name="city"
+                  value={form.city}
+                  onChange={update}
+                  placeholder="Enter your city"
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 outline-none focus:border-[#536B50] transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Product Type
+                </label>
+                <select
+                  name="type"
+                  value={form.type}
+                  onChange={update}
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 bg-white outline-none focus:border-[#536B50] transition"
+                >
+                  <option>Adult</option>
+                  <option>Kids</option>
+                  <option>Both</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Approximate Quantity *
+                </label>
+                <input
+                  name="quantity"
+                  value={form.quantity}
+                  onChange={update}
+                  placeholder="e.g. 100 pieces"
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 outline-none focus:border-[#536B50] transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium mb-2">
+                  Additional Message
+                </label>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={update}
+                  placeholder="Tell us about your wholesale requirements..."
+                  rows={4}
+                  className="w-full border border-[#E5E2D9] rounded-xl p-3.5 outline-none focus:border-[#536B50] transition resize-none"
+                />
+              </div>
+
+              {error && (
+                <p className="text-red-600 text-sm">{error}</p>
+              )}
+
+              <button
+                type="button"
+                onClick={sendWhatsApp}
+                className="w-full bg-[#263B2D] hover:bg-[#3B5941] text-white font-semibold py-4 rounded-xl flex items-center justify-center gap-3 transition"
+              >
+                <MessageCircle size={20} />
+                Send Wholesale Enquiry
+                <ArrowRight size={18} />
+              </button>
+
+              <p className="text-xs text-[#9A9A90] text-center leading-5">
+                Your enquiry details will open in WhatsApp.
+                You can review and send the message there.
+              </p>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-[#EDE6D5] px-6 py-16 text-center">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#9A8050] mb-4">
+            PRITHVAYANA
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-serif mb-5">
+            Our Roots Are in Nature.
+            <br />
+            Our Legacy Is for the Future.
+          </h2>
+
+          <p className="text-[#68736A] leading-7 mb-8">
+            Let's create meaningful business opportunities together.
+          </p>
+
+          <a
+            href="#wholesale-enquiry"
+            className="inline-flex items-center gap-3 bg-[#263B2D] hover:bg-[#3B5941] text-white px-8 py-4 rounded-full font-semibold transition"
+          >
+            Enquire Now
+            <ArrowRight size={18} />
+          </a>
+        </div>
+      </section>
+
     </main>
   );
 }
+```
