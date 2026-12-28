@@ -1,4 +1,3 @@
-```tsx
 import { useEffect, useState } from 'react';
 import { supabase, type Product } from '@/lib/supabase';
 import ProductCard from '@/components/ProductCard';
@@ -217,4 +216,4 @@ export default function ShopPage() {
     </main>
   );
 }
-```
+
