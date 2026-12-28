@@ -1,7 +1,14 @@
+```ts
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    'Supabase configuration is missing. Please check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
+  );
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
@@ -39,13 +46,23 @@ export type Order = {
   state: string;
   pincode: string;
   payment_method: 'upi' | 'online' | 'cod';
-  payment_status: 'awaiting_payment' | 'submitted' | 'paid' | 'failed' | 'cod_pending';
+  payment_status:
+    | 'awaiting_payment'
+    | 'submitted'
+    | 'paid'
+    | 'failed'
+    | 'cod_pending';
   payment_reference: string | null;
   total_amount: number;
   subtotal_amount: number;
   shipping_amount: number;
   free_shipping_threshold: number;
-  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+  status:
+    | 'pending'
+    | 'confirmed'
+    | 'shipped'
+    | 'delivered'
+    | 'cancelled';
   created_at: string;
   email_status?: 'sent' | 'failed' | 'not_configured';
   whatsapp_status?: 'sent' | 'failed' | 'not_configured';
@@ -58,7 +75,10 @@ export type CartItem = {
 };
 
 export const formatPrice = (price: number): string => {
-  return `₹${price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `₹${price.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 };
 
 export type StoreSettings = {
@@ -79,8 +99,13 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   updated_at: '',
 };
 
-export const calculateShipping = (subtotal: number, settings: StoreSettings): number => {
-  return subtotal >= settings.free_shipping_threshold ? 0 : settings.shipping_fee;
+export const calculateShipping = (
+  subtotal: number,
+  settings: StoreSettings
+): number => {
+  return subtotal >= settings.free_shipping_threshold
+    ? 0
+    : settings.shipping_fee;
 };
 
 export const PAYMENT_LABELS: Record<string, string> = {
@@ -90,8 +115,20 @@ export const PAYMENT_LABELS: Record<string, string> = {
 };
 
 export const fetchStoreSettings = async (): Promise<StoreSettings> => {
-  const { data } = await supabase.from('store_settings').select('*').eq('id', 1).maybeSingle();
-  return data ? data as StoreSettings : DEFAULT_STORE_SETTINGS;
+  const { data, error } = await supabase
+    .from('store_settings')
+    .select('*')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Unable to fetch store settings:', error);
+    return DEFAULT_STORE_SETTINGS;
+  }
+
+  return data
+    ? (data as StoreSettings)
+    : DEFAULT_STORE_SETTINGS;
 };
 
 export const ORDER_STATUS_LABELS: Record<string, string> = {
@@ -111,12 +148,41 @@ export const ORDER_STATUS_COLORS: Record<string, string> = {
 };
 
 export const INDIAN_STATES = [
-  'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
-  'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka',
-  'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya',
-  'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim',
-  'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand',
-  'West Bengal', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Puducherry',
-  'Chandigarh', 'Andaman and Nicobar Islands',
-  'Dadra and Nagar Haveli and Daman and Diu', 'Lakshadweep',
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+  'Delhi',
+  'Jammu and Kashmir',
+  'Ladakh',
+  'Puducherry',
+  'Chandigarh',
+  'Andaman and Nicobar Islands',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Lakshadweep',
 ];
+```
