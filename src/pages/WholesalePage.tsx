@@ -1,4 +1,3 @@
-```tsx
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import {
@@ -427,4 +426,4 @@ Message: ${form.message}`;
     </main>
   );
 }
-```
+
