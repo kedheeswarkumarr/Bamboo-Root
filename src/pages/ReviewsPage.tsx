@@ -1,5 +1,3 @@
-
-```tsx
 import { Link } from 'react-router-dom';
 import {
   MessageSquareQuote,
@@ -185,4 +183,4 @@ export default function ReviewsPage() {
     </div>
   );
 }
-```
+
