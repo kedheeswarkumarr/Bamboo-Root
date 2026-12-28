@@ -52,7 +52,7 @@ export default function Header() {
           aria-label="PRITHVAYANA Home"
         >
           <img
-            src="/images/prithvayana-logo.jpeg"
+            src="/public/images/prithvayana-logo.webp""
             alt="PRITHVAYANA - A Sustainable Lifestyle Movement"
             className="h-auto w-[165px] max-h-14 object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:w-[210px] lg:w-[230px]"
           />
