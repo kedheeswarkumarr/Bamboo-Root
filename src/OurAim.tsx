@@ -1,5 +1,6 @@
+```css
 /* =================================
-   BAMBOO ROOT - PREMIUM ANIMATIONS
+   PRITHVAYANA - PREMIUM ANIMATIONS
 ================================= */
 
 /* Smooth scrolling */
@@ -8,7 +9,7 @@ html {
 }
 
 /* Homepage entrance */
-@keyframes bambooEntrance {
+@keyframes prithvayanaEntrance {
   from {
     opacity: 0;
     transform: translateY(25px);
@@ -20,7 +21,7 @@ html {
 }
 
 .home-entrance {
-  animation: bambooEntrance 0.9s ease-out both;
+  animation: prithvayanaEntrance 0.9s ease-out both;
 }
 
 /* Scroll reveal */
@@ -62,7 +63,7 @@ button,
 .btn-secondary:hover,
 .btn-accent:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(36, 64, 47, 0.15);
+  box-shadow: 0 8px 20px rgba(38, 59, 45, 0.15);
 }
 
 /* Navigation animation */
@@ -78,7 +79,7 @@ nav a::after {
   bottom: -5px;
   width: 0;
   height: 2px;
-  background: #b8934a;
+  background: #D9C99A;
   transition: width 0.3s ease;
 }
 
@@ -96,3 +97,4 @@ nav a:hover::after {
     transition-duration: 0.01ms !important;
   }
 }
+```
