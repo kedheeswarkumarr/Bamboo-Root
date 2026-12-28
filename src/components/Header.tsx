@@ -1,4 +1,3 @@
-```tsx
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -140,4 +139,4 @@ export default function Header() {
     </header>
   );
 }
-```
+
