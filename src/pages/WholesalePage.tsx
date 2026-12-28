@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import {
@@ -68,7 +69,7 @@ Message: ${form.message}`;
   return (
     <main className="min-h-screen bg-[#F8F5EC] text-[#263B2D]">
 
-      {/* HERO */}
+      {/* 1. HERO */}
       <section className="relative overflow-hidden bg-[#263B2D] px-6 py-24 md:py-32 text-center">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute -top-20 -right-20 w-80 h-80 border border-[#D9C99A] rounded-full" />
@@ -102,120 +103,7 @@ Message: ${form.message}`;
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-2 gap-14 items-center">
-
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#9A8050] font-semibold mb-4">
-              PARTNER WITH US
-            </p>
-
-            <h2 className="text-3xl md:text-4xl font-serif leading-tight mb-6">
-              A Partnership Rooted in Purpose
-            </h2>
-
-            <p className="text-[#68736A] leading-8 mb-5">
-              At PRITHVAYANA, we believe that meaningful change begins
-              with everyday choices. We welcome retailers, distributors,
-              resellers and businesses interested in exploring our
-              product range.
-            </p>
-
-            <p className="text-[#68736A] leading-8">
-              Whether you are starting a retail business or expanding
-              your existing collection, connect with us to discuss
-              your wholesale requirements.
-            </p>
-
-            <div className="mt-8 flex items-center gap-3 text-[#536B50]">
-              <CheckCircle size={20} />
-              <span className="text-sm font-medium">
-                Enquire about products, quantities and pricing.
-              </span>
-            </div>
-          </div>
-
-          <div className="bg-[#EDE6D5] rounded-3xl p-8 md:p-12">
-            <div className="grid grid-cols-2 gap-8">
-
-              <div>
-                <Package className="w-9 h-9 text-[#536B50] mb-4" />
-                <h3 className="font-serif text-xl mb-2">Bulk Orders</h3>
-                <p className="text-sm text-[#68736A] leading-6">
-                  Discuss order quantities that match your business needs.
-                </p>
-              </div>
-
-              <div>
-                <Truck className="w-9 h-9 text-[#536B50] mb-4" />
-                <h3 className="font-serif text-xl mb-2">Order Support</h3>
-                <p className="text-sm text-[#68736A] leading-6">
-                  Connect with us about order and delivery requirements.
-                </p>
-              </div>
-
-              <div>
-                <Leaf className="w-9 h-9 text-[#536B50] mb-4" />
-                <h3 className="font-serif text-xl mb-2">Our Products</h3>
-                <p className="text-sm text-[#68736A] leading-6">
-                  Explore our bamboo-based product collection.
-                </p>
-              </div>
-
-              <div>
-                <Handshake className="w-9 h-9 text-[#536B50] mb-4" />
-                <h3 className="font-serif text-xl mb-2">Partnerships</h3>
-                <p className="text-sm text-[#68736A] leading-6">
-                  Build a business relationship with our team.
-                </p>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHO CAN PARTNER */}
-      <section className="bg-[#263B2D] text-white px-6 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-
-          <p className="text-xs uppercase tracking-[0.3em] text-[#D9C99A] mb-4">
-            BUSINESS OPPORTUNITIES
-          </p>
-
-          <h2 className="text-3xl md:text-4xl font-serif mb-5">
-            Let's Grow Together
-          </h2>
-
-          <p className="max-w-2xl mx-auto text-white/65 leading-7 mb-12">
-            We welcome enquiries from businesses interested in
-            bringing our products to more customers.
-          </p>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
-
-            {[
-              { icon: Store, title: 'Retail Stores', desc: 'For shops and local retailers.' },
-              { icon: Package, title: 'Distributors', desc: 'For bulk supply enquiries.' },
-              { icon: Handshake, title: 'Resellers', desc: 'For independent business partners.' },
-              { icon: Leaf, title: 'Online Sellers', desc: 'For online retail businesses.' }
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="border border-white/15 rounded-2xl p-7 hover:bg-white/5 transition"
-              >
-                <item.icon className="w-9 h-9 text-[#D9C99A] mx-auto mb-5" />
-                <h3 className="font-serif text-xl mb-2">{item.title}</h3>
-                <p className="text-sm text-white/60 leading-6">{item.desc}</p>
-              </div>
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* ENQUIRY FORM */}
+      {/* 4. ENQUIRY FORM */}
       <section id="wholesale-enquiry" className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-2 gap-14 items-start">
 
@@ -396,7 +284,120 @@ Message: ${form.message}`;
         </div>
       </section>
 
-      {/* FINAL CTA */}
+      {/* 2. INTRODUCTION */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-2 gap-14 items-center">
+
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#9A8050] font-semibold mb-4">
+              PARTNER WITH US
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-serif leading-tight mb-6">
+              A Partnership Rooted in Purpose
+            </h2>
+
+            <p className="text-[#68736A] leading-8 mb-5">
+              At PRITHVAYANA, we believe that meaningful change begins
+              with everyday choices. We welcome retailers, distributors,
+              resellers and businesses interested in exploring our
+              product range.
+            </p>
+
+            <p className="text-[#68736A] leading-8">
+              Whether you are starting a retail business or expanding
+              your existing collection, connect with us to discuss
+              your wholesale requirements.
+            </p>
+
+            <div className="mt-8 flex items-center gap-3 text-[#536B50]">
+              <CheckCircle size={20} />
+              <span className="text-sm font-medium">
+                Enquire about products, quantities and pricing.
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-[#EDE6D5] rounded-3xl p-8 md:p-12">
+            <div className="grid grid-cols-2 gap-8">
+
+              <div>
+                <Package className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Bulk Orders</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Discuss order quantities that match your business needs.
+                </p>
+              </div>
+
+              <div>
+                <Truck className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Order Support</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Connect with us about order and delivery requirements.
+                </p>
+              </div>
+
+              <div>
+                <Leaf className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Our Products</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Explore our bamboo-based product collection.
+                </p>
+              </div>
+
+              <div>
+                <Handshake className="w-9 h-9 text-[#536B50] mb-4" />
+                <h3 className="font-serif text-xl mb-2">Partnerships</h3>
+                <p className="text-sm text-[#68736A] leading-6">
+                  Build a business relationship with our team.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WHO CAN PARTNER */}
+      <section className="bg-[#263B2D] text-white px-6 py-20">
+        <div className="max-w-6xl mx-auto text-center">
+
+          <p className="text-xs uppercase tracking-[0.3em] text-[#D9C99A] mb-4">
+            BUSINESS OPPORTUNITIES
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-serif mb-5">
+            Let's Grow Together
+          </h2>
+
+          <p className="max-w-2xl mx-auto text-white/65 leading-7 mb-12">
+            We welcome enquiries from businesses interested in
+            bringing our products to more customers.
+          </p>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+
+            {[
+              { icon: Store, title: 'Retail Stores', desc: 'For shops and local retailers.' },
+              { icon: Package, title: 'Distributors', desc: 'For bulk supply enquiries.' },
+              { icon: Handshake, title: 'Resellers', desc: 'For independent business partners.' },
+              { icon: Leaf, title: 'Online Sellers', desc: 'For online retail businesses.' }
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="border border-white/15 rounded-2xl p-7 hover:bg-white/5 transition"
+              >
+                <item.icon className="w-9 h-9 text-[#D9C99A] mx-auto mb-5" />
+                <h3 className="font-serif text-xl mb-2">{item.title}</h3>
+                <p className="text-sm text-white/60 leading-6">{item.desc}</p>
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FINAL CTA */}
       <section className="bg-[#EDE6D5] px-6 py-16 text-center">
         <div className="max-w-3xl mx-auto">
           <p className="text-xs uppercase tracking-[0.3em] text-[#9A8050] mb-4">
@@ -426,4 +427,3 @@ Message: ${form.message}`;
     </main>
   );
 }
-
