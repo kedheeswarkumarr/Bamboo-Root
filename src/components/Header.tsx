@@ -51,35 +51,35 @@ export default function Header() {
           onClick={() => setMobileMenuOpen(false)}
           aria-label="PRITHVAYANA Home"
         >
-          <img
-            src="/public/images/prithvayana-logo.webp""
-            alt="PRITHVAYANA - A Sustainable Lifestyle Movement"
-            className="h-auto w-[165px] max-h-14 object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:w-[210px] lg:w-[230px]"
-          />
-        </Link>
+        <img
+  src="/public/images/prithvayana-logo.webp"
+  alt="PRITHVAYANA - A Sustainable Lifestyle Movement"
+  className="h-auto w-[165px] max-h-14 object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:w-[210px] lg:w-[230px]"
+/>
+</Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`relative text-sm font-medium transition-colors hover:text-[#263B2D] ${
-                isActive(link.to)
-                  ? 'text-[#263B2D]'
-                  : 'text-gray-600'
-              }`}
-            >
-              {link.label}
+{/* Desktop Navigation */}
+<nav className="hidden items-center gap-6 lg:flex">
+  {navLinks.map((link) => (
+    <Link
+      key={link.to}
+      to={link.to}
+      className={`relative text-sm font-medium transition-colors hover:text-[#263B2D] ${
+        isActive(link.to)
+          ? 'text-[#263B2D]'
+          : 'text-gray-600'
+      }`}
+    >
+      {link.label}
 
-              <span
-                className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#D9C99A] transition-all duration-300 ${
-                  isActive(link.to) ? 'w-full' : 'w-0'
-                }`}
-              />
-            </Link>
-          ))}
-        </nav>
+      <span
+        className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#D9C99A] transition-all duration-300 ${
+          isActive(link.to) ? 'w-full' : 'w-0'
+        }`}
+      />
+    </Link>
+  ))}
+</nav>
 
         {/* Cart and Mobile Menu */}
         <div className="flex items-center gap-3">
