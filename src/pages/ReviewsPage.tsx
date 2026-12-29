@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import {
   MessageSquareQuote,
@@ -7,6 +8,7 @@ import {
   Heart,
 } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import SEO from '@/components/SEO';
 
 const reviews = [
   { name: 'Priya S.', city: 'Bengaluru', title: 'Soft and comfortable', text: 'The bristles are gentle on my gums, and the bamboo handle feels smooth. I am happy to have a plastic-free option in my daily routine.' },
@@ -45,142 +47,149 @@ const reviews = [
 
 export default function ReviewsPage() {
   return (
-    <div className="bg-[#F8F5EC]">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#263B2D] px-4 py-20 text-center sm:px-6 lg:py-24">
-        <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
-        <div className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full border border-white/10" />
+    <>
+      <SEO
+        title="Customer Reviews & Stories | PRITHVAYANA"
+        description="Read customer experiences and stories about PRITHVAYANA's sustainable products, natural lifestyle choices and commitment to a greener future."
+        path="/reviews"
+      />
 
-        <Reveal direction="up" className="relative mx-auto max-w-4xl">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#D9C99A]/40 bg-white/10">
-            <MessageSquareQuote className="h-8 w-8 text-[#D9C99A]" />
-          </div>
+      <div className="bg-[#F8F5EC]">
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-[#263B2D] px-4 py-20 text-center sm:px-6 lg:py-24">
+          <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
+          <div className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full border border-white/10" />
 
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#D9C99A]">
-            Voices of Our Community
-          </p>
-
-          <h1 className="mt-4 font-serif text-4xl font-semibold text-[#F8F5EC] sm:text-5xl lg:text-6xl">
-            Stories That Inspire
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#F8F5EC]/75 sm:text-lg">
-            Discover the experiences and thoughts shared by people embracing
-            thoughtful everyday choices with PRITHVAYANA.
-          </p>
-
-          <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#D9C99A]/30 bg-white/10 px-6 py-3">
-            <div className="flex gap-1 text-[#D9C99A]">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="h-4 w-4 fill-current" />
-              ))}
+          <Reveal direction="up" className="relative mx-auto max-w-4xl">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#D9C99A]/40 bg-white/10">
+              <MessageSquareQuote className="h-8 w-8 text-[#D9C99A]" />
             </div>
-            <span className="text-sm font-medium text-[#F8F5EC]">
-              32 customer stories
-            </span>
-          </div>
-        </Reveal>
-      </section>
 
-      {/* Reviews */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <Reveal direction="up">
-          <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8B7952]">
-              Shared Experiences
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#D9C99A]">
+              Voices of Our Community
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-[#263B2D] sm:text-4xl">
-              What People Are Saying
+            <h1 className="mt-4 font-serif text-4xl font-semibold text-[#F8F5EC] sm:text-5xl lg:text-6xl">
+              Stories That Inspire
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#F8F5EC]/75 sm:text-lg">
+              Discover the experiences and thoughts shared by people embracing
+              thoughtful everyday choices with PRITHVAYANA.
+            </p>
+
+            <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#D9C99A]/30 bg-white/10 px-6 py-3">
+              <div className="flex gap-1 text-[#D9C99A]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <span className="text-sm font-medium text-[#F8F5EC]">
+                32 customer stories
+              </span>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Reviews */}
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <Reveal direction="up">
+            <div className="mb-12 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8B7952]">
+                Shared Experiences
+              </p>
+
+              <h2 className="mt-3 font-serif text-3xl font-semibold text-[#263B2D] sm:text-4xl">
+                What People Are Saying
+              </h2>
+
+              <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#D9C99A]" />
+            </div>
+          </Reveal>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {reviews.map((review, index) => (
+              <Reveal
+                key={`${review.name}-${review.city}`}
+                direction="up"
+                delay={(index % 3) * 0.08}
+              >
+                <article className="group flex h-full flex-col rounded-2xl border border-[#E6DFCF] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-1 text-[#C3A66B]">
+                      {Array.from({ length: 5 }).map((_, starIndex) => (
+                        <Star
+                          key={starIndex}
+                          className="h-4 w-4 fill-current"
+                        />
+                      ))}
+                    </div>
+
+                    <MessageSquareQuote className="h-5 w-5 text-[#D9C99A]" />
+                  </div>
+
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-[#263B2D]">
+                    {review.title}
+                  </h3>
+
+                  <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">
+                    “{review.text}”
+                  </p>
+
+                  <div className="mt-6 flex items-center gap-3 border-t border-[#EEE9DE] pt-5">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F1EEE3] transition group-hover:bg-[#E8E2D2]">
+                      <Leaf className="h-5 w-5 text-[#536B50]" />
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-semibold text-[#263B2D]">
+                        {review.name}
+                      </p>
+                      <p className="mt-1 text-xs text-gray-500">
+                        {review.city}
+                      </p>
+                    </div>
+
+                    <Heart className="ml-auto h-4 w-4 text-[#C3A66B]" />
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Call to action */}
+        <section className="bg-[#263B2D] px-4 py-16 text-center sm:px-6 lg:py-20">
+          <Reveal direction="up" className="mx-auto max-w-3xl">
+            <Leaf className="mx-auto h-9 w-9 text-[#D9C99A]" />
+
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#D9C99A]">
+              Make a Thoughtful Choice
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-semibold text-[#F8F5EC] sm:text-4xl">
+              Begin Your Natural Living Journey
             </h2>
 
-            <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#D9C99A]" />
-          </div>
-        </Reveal>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#F8F5EC]/75 sm:text-base">
+              Explore our collection and discover simple ways to bring
+              nature-inspired choices into your everyday routine.
+            </p>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((review, index) => (
-            <Reveal
-              key={`${review.name}-${review.city}`}
-              direction="up"
-              delay={(index % 3) * 0.08}
+            <Link
+              to="/shop"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#D9C99A] px-8 py-3.5 text-sm font-semibold text-[#263B2D] transition hover:bg-[#F8F5EC]"
             >
-              <article className="group flex h-full flex-col rounded-2xl border border-[#E6DFCF] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-1 text-[#C3A66B]">
-                    {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <Star
-                        key={starIndex}
-                        className="h-4 w-4 fill-current"
-                      />
-                    ))}
-                  </div>
+              Explore Collection
+              <ArrowRight className="h-5 w-5" />
+            </Link>
 
-                  <MessageSquareQuote className="h-5 w-5 text-[#D9C99A]" />
-                </div>
-
-                <h3 className="mt-5 font-serif text-xl font-semibold text-[#263B2D]">
-                  {review.title}
-                </h3>
-
-                <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">
-                  “{review.text}”
-                </p>
-
-                <div className="mt-6 flex items-center gap-3 border-t border-[#EEE9DE] pt-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F1EEE3] transition group-hover:bg-[#E8E2D2]">
-                    <Leaf className="h-5 w-5 text-[#536B50]" />
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-semibold text-[#263B2D]">
-                      {review.name}
-                    </p>
-                    <p className="mt-1 text-xs text-gray-500">
-                      {review.city}
-                    </p>
-                  </div>
-
-                  <Heart className="ml-auto h-4 w-4 text-[#C3A66B]" />
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Call to action */}
-      <section className="bg-[#263B2D] px-4 py-16 text-center sm:px-6 lg:py-20">
-        <Reveal direction="up" className="mx-auto max-w-3xl">
-          <Leaf className="mx-auto h-9 w-9 text-[#D9C99A]" />
-
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#D9C99A]">
-            Make a Thoughtful Choice
-          </p>
-
-          <h2 className="mt-4 font-serif text-3xl font-semibold text-[#F8F5EC] sm:text-4xl">
-            Begin Your Natural Living Journey
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#F8F5EC]/75 sm:text-base">
-            Explore our collection and discover simple ways to bring
-            nature-inspired choices into your everyday routine.
-          </p>
-
-          <Link
-            to="/shop"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#D9C99A] px-8 py-3.5 text-sm font-semibold text-[#263B2D] transition hover:bg-[#F8F5EC]"
-          >
-            Explore Collection
-            <ArrowRight className="h-5 w-5" />
-          </Link>
-
-          <p className="mt-8 font-serif text-lg italic text-[#D9C99A]">
-            Our Roots Are in Nature. Our Legacy Is for the Future.
-          </p>
-        </Reveal>
-      </section>
-    </div>
+            <p className="mt-8 font-serif text-lg italic text-[#D9C99A]">
+              Our Roots Are in Nature. Our Legacy Is for the Future.
+            </p>
+          </Reveal>
+        </section>
+      </div>
+    </>
   );
 }
-
