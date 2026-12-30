@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import {
   Leaf,
@@ -84,7 +83,7 @@ export default function HomePage() {
                 <div className="mt-9 flex flex-wrap gap-4">
                   <Link
                     to="/shop"
-                    className="inline-flex items-center gap-3 rounded-full bg-[#D9C99A] px-8 py-4 text-sm font-semibold text-[#263B2D] transition duration-300 hover:-translate-y-1 hover:bg-white"
+                    className="inline-flex items-center gap-3 rounded-full bg-[#263B2D] border border-[#D9C99A] px-8 py-4 text-sm font-semibold text-[#F8F5EC] transition-all duration-300 hover:-translate-y-1 hover:bg-[#D9C99A] hover:text-[#263B2D] hover:shadow-lg"
                   >
                     Explore Collection
                     <ArrowRight className="h-5 w-5" />
@@ -245,7 +244,7 @@ export default function HomePage() {
 
               <Link
                 to="/wholesale"
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#D9C99A] px-8 py-4 text-sm font-semibold text-[#263B2D] transition hover:-translate-y-1 hover:bg-white"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#263B2D] border border-[#D9C99A] px-8 py-4 text-sm font-semibold text-[#F8F5EC] transition-all duration-300 hover:-translate-y-1 hover:bg-[#D9C99A] hover:text-[#263B2D]"
               >
                 Explore Wholesale
                 <ArrowRight className="h-5 w-5" />
@@ -300,7 +299,7 @@ export default function HomePage() {
 
               <Link
                 to="/shop"
-                className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#263B2D] px-9 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#536B50]"
+                className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#D9C99A] border border-[#263B2D] px-9 py-4 text-sm font-semibold text-[#263B2D] transition-all duration-300 hover:-translate-y-1 hover:bg-[#263B2D] hover:text-white hover:shadow-xl"
               >
                 Shop PRITHVAYANA
                 <ArrowRight className="h-5 w-5" />
